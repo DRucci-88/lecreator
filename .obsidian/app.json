@@ -1,8 +1,11 @@
 {
   "defaultViewMode": "preview",
   "propertiesInDocument": "visible",
-  "showLineNumber": true,
+  "showLineNumber": false,
   "showIndentGuide": true,
   "spellcheck": false,
-  "showUnsupportedFiles": true
+  "showUnsupportedFiles": true,
+  "showInlineTitle": true,
+  "readableLineLength": false,
+  "strictLineBreaks": false
 }

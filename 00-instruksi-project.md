@@ -55,3 +55,25 @@ Semua prompt gambar harus diawali prompt gaya dasar ini supaya konsisten. Visual
 - Setelah membuat draf, berikan **kritik singkat** dari sudut pandang penonton yang skeptis: di mana mereka akan bosan atau scroll, dan apa yang perlu diperkuat.
 - Jangan memuji berlebihan. Kalau idenya lemah, katakan dan beri alternatif.
 - Penamaan file: `NN-judul-singkat` (contoh: `03-dikotomi-kendali`).
+
+## Peta file referensi
+File ini adalah pintu masuk. File lain di bawah ini dibaca **sesuai kebutuhan tahap yang sedang dikerjakan**, tidak semuanya setiap kali. Semua path relatif terhadap `C:\le\lecreator\`.
+
+| File / folder | Isi | Baca saat |
+|---|---|---|
+| `02-workflow-produksi.md` | Peran, tahap, tools, struktur folder episode, format `storyboard.json` | Storyboard, aset, editing, rilis, atau saat bertanya "siapa mengerjakan apa" |
+| `<buku>/00-peta-buku.md` | Alur buku, konsep benang merah, bagian sensitif, daftar [CEK] | Memilih ide, menulis naskah |
+| `<buku>/01-rencana-seri.md` | Urutan episode musim berjalan + bank ide Shorts | Memilih episode berikutnya, paket rilis |
+| `<buku>/bab/bab-XX-ide.md` | Catatan AI per bab (teman baca, bukan sumber kutipan) | Brief dan naskah episode dari bab itu |
+| `<buku>/catatan-saya/` | Catatan baca dan jawaban refleksi Rucci (**prioritas tertinggi** untuk contoh dan opini) | Selalu, sebelum menulis naskah |
+| `<buku>/episode/NN-judul/` | Semua file satu episode (brief, naskah, storyboard, rilis, evaluasi) | Mengerjakan episode tersebut |
+| `D:\lebooks\` | File buku (PDF) | Mengecek kutipan, angka, atau nama yang bertanda [CEK] |
+
+Buku aktif saat ini: `filosofi-teras/` dan `bicara-itu-ada-seninya/`.
+
+Untuk buku hasil scan (PDF tanpa teks), teks hasil OCR ada di `<buku>/sumber/teks-ocr.txt`. Pakai untuk mencari bagian buku, tetapi angka dan ejaan dari OCR tetap harus dicocokkan ke PDF.
+
+Aturan:
+- **Abaikan `lecreator-notes.md`**: itu coretan pribadi Rucci, bukan acuan atau referensi untuk pekerjaan apa pun. Jangan dibaca kecuali Rucci memintanya secara langsung.
+- Kalau file referensi bertentangan dengan instruksi ini, ikuti instruksi ini dan beri tahu Rucci ada yang tidak sinkron.
+- Simpan hasil kerja ke folder episode sesuai struktur di `02-workflow-produksi.md`. Jangan menimpa file yang sudah ada tanpa izin Rucci; buat versi baru (misalnya `naskah-v2.md`).
