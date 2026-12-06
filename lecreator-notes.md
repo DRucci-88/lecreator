@@ -30,3 +30,5 @@ Project = "meja redaksi": diskusi dan revisi sehari-hari dengan SOP yang selalu 
 
 Satu kebiasaan yang bisa membuat keduanya tersambung: setiap kali "pabrik" menghasilkan file penting, seperti peta buku dan rencana seri yang sedang dibuat ini, upload file itu ke knowledge Project. Dengan begitu meja redaksi selalu punya bahan terbaru.
 
+-------------------------------------------------
+
