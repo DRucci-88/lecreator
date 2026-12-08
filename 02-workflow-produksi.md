@@ -179,3 +179,11 @@ filosofi-teras/episode/01-dikotomi-kendali/
 2. **FFmpeg**: paling cepat memberi manfaat (potong Shorts, normalisasi audio) dan mudah dipelajari engineer.
 3. **API TTS + image**: script kecil (Node/Python) yang membaca `storyboard.json`.
 4. **Remotion**: terakhir, setelah gaya visual kanal sudah final, karena template-nya mahal untuk diubah-ubah.
+
+---
+
+## 7. Status uji tools (Desember 2026)
+- **HyperFrames**: draf Lab 01 sudah dirender (tanpa suara). Lihat `lab-video/01-tes-kendali/`.
+- **Remotion**: Lab 01 sudah dirender di laptop Windows (`remotion/out/lab01-remotion.mp4`, 65 detik).
+- **Belum**: narasi ElevenLabs, musik/SFX, tabel perbandingan HyperFrames vs Remotion, eksperimen LLM TTS.
+- Perintah dan render dijalankan lewat **Claude Code** di laptop Windows. Claude Project dipakai untuk diskusi konten.

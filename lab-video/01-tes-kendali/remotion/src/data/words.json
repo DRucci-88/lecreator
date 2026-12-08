@@ -1,0 +1,793 @@
+[
+  {
+    "id": "w0",
+    "scene": "s01",
+    "text": "Tes",
+    "start": 0.2,
+    "end": 0.445
+  },
+  {
+    "id": "w1",
+    "scene": "s01",
+    "text": "sepuluh",
+    "start": 0.467,
+    "end": 0.957
+  },
+  {
+    "id": "w2",
+    "scene": "s01",
+    "text": "detik.",
+    "start": 1,
+    "end": 1.368
+  },
+  {
+    "id": "w3",
+    "scene": "s01",
+    "text": "Ini",
+    "start": 1.6,
+    "end": 1.837
+  },
+  {
+    "id": "w4",
+    "scene": "s01",
+    "text": "dalam",
+    "start": 1.858,
+    "end": 2.214
+  },
+  {
+    "id": "w5",
+    "scene": "s01",
+    "text": "kendalimu…",
+    "start": 2.245,
+    "end": 2.839
+  },
+  {
+    "id": "w6",
+    "scene": "s01",
+    "text": "atau",
+    "start": 2.89,
+    "end": 3.187
+  },
+  {
+    "id": "w7",
+    "scene": "s01",
+    "text": "bukan?",
+    "start": 3.213,
+    "end": 3.569
+  },
+  {
+    "id": "w8",
+    "scene": "s02",
+    "text": "Hampir",
+    "start": 4,
+    "end": 4.501
+  },
+  {
+    "id": "w9",
+    "scene": "s02",
+    "text": "dua",
+    "start": 4.544,
+    "end": 4.831
+  },
+  {
+    "id": "w10",
+    "scene": "s02",
+    "text": "ribu",
+    "start": 4.856,
+    "end": 5.213
+  },
+  {
+    "id": "w11",
+    "scene": "s02",
+    "text": "tahun",
+    "start": 5.244,
+    "end": 5.674
+  },
+  {
+    "id": "w12",
+    "scene": "s02",
+    "text": "lalu,",
+    "start": 5.711,
+    "end": 6.069
+  },
+  {
+    "id": "w13",
+    "scene": "s02",
+    "text": "Epictetus,",
+    "start": 6.3,
+    "end": 6.852
+  },
+  {
+    "id": "w14",
+    "scene": "s02",
+    "text": "filsuf",
+    "start": 7,
+    "end": 7.408
+  },
+  {
+    "id": "w15",
+    "scene": "s02",
+    "text": "yang",
+    "start": 7.443,
+    "end": 7.735
+  },
+  {
+    "id": "w16",
+    "scene": "s02",
+    "text": "pernah",
+    "start": 7.76,
+    "end": 8.168
+  },
+  {
+    "id": "w17",
+    "scene": "s02",
+    "text": "jadi",
+    "start": 8.203,
+    "end": 8.495
+  },
+  {
+    "id": "w18",
+    "scene": "s02",
+    "text": "budak,",
+    "start": 8.52,
+    "end": 8.87
+  },
+  {
+    "id": "w19",
+    "scene": "s02",
+    "text": "membagi",
+    "start": 9.1,
+    "end": 9.524
+  },
+  {
+    "id": "w20",
+    "scene": "s02",
+    "text": "hidup",
+    "start": 9.561,
+    "end": 9.878
+  },
+  {
+    "id": "w21",
+    "scene": "s02",
+    "text": "ke",
+    "start": 9.906,
+    "end": 10.065
+  },
+  {
+    "id": "w22",
+    "scene": "s02",
+    "text": "dalam",
+    "start": 10.079,
+    "end": 10.397
+  },
+  {
+    "id": "w23",
+    "scene": "s02",
+    "text": "dua",
+    "start": 10.424,
+    "end": 10.636
+  },
+  {
+    "id": "w24",
+    "scene": "s02",
+    "text": "kotak.",
+    "start": 10.655,
+    "end": 10.972
+  },
+  {
+    "id": "w25",
+    "scene": "s02",
+    "text": "Kiri:",
+    "start": 11.4,
+    "end": 11.652
+  },
+  {
+    "id": "w26",
+    "scene": "s02",
+    "text": "yang",
+    "start": 11.674,
+    "end": 11.926
+  },
+  {
+    "id": "w27",
+    "scene": "s02",
+    "text": "tergantung",
+    "start": 11.948,
+    "end": 12.503
+  },
+  {
+    "id": "w28",
+    "scene": "s02",
+    "text": "pada",
+    "start": 12.552,
+    "end": 12.804
+  },
+  {
+    "id": "w29",
+    "scene": "s02",
+    "text": "kita.",
+    "start": 12.826,
+    "end": 13.078
+  },
+  {
+    "id": "w30",
+    "scene": "s02",
+    "text": "Kanan:",
+    "start": 13.5,
+    "end": 13.89
+  },
+  {
+    "id": "w31",
+    "scene": "s02",
+    "text": "yang",
+    "start": 13.924,
+    "end": 14.248
+  },
+  {
+    "id": "w32",
+    "scene": "s02",
+    "text": "bukan.",
+    "start": 14.276,
+    "end": 14.666
+  },
+  {
+    "id": "w33",
+    "scene": "s03",
+    "text": "Chat",
+    "start": 15.5,
+    "end": 15.819
+  },
+  {
+    "id": "w34",
+    "scene": "s03",
+    "text": "kamu",
+    "start": 15.847,
+    "end": 16.167
+  },
+  {
+    "id": "w35",
+    "scene": "s03",
+    "text": "dibaca,",
+    "start": 16.194,
+    "end": 16.642
+  },
+  {
+    "id": "w36",
+    "scene": "s03",
+    "text": "tapi",
+    "start": 16.681,
+    "end": 17
+  },
+  {
+    "id": "w37",
+    "scene": "s03",
+    "text": "nggak",
+    "start": 17.028,
+    "end": 17.411
+  },
+  {
+    "id": "w38",
+    "scene": "s03",
+    "text": "dibalas.",
+    "start": 17.444,
+    "end": 17.956
+  },
+  {
+    "id": "w39",
+    "scene": "s03",
+    "text": "Kanan.",
+    "start": 19.1,
+    "end": 19.56
+  },
+  {
+    "id": "w40",
+    "scene": "s03",
+    "text": "Balasan",
+    "start": 19.7,
+    "end": 20.148
+  },
+  {
+    "id": "w41",
+    "scene": "s03",
+    "text": "dia,",
+    "start": 20.187,
+    "end": 20.411
+  },
+  {
+    "id": "w42",
+    "scene": "s03",
+    "text": "urusan",
+    "start": 20.43,
+    "end": 20.822
+  },
+  {
+    "id": "w43",
+    "scene": "s03",
+    "text": "dia.",
+    "start": 20.857,
+    "end": 21.081
+  },
+  {
+    "id": "w44",
+    "scene": "s04",
+    "text": "Jam",
+    "start": 21.5,
+    "end": 21.741
+  },
+  {
+    "id": "w45",
+    "scene": "s04",
+    "text": "berapa",
+    "start": 21.762,
+    "end": 22.183
+  },
+  {
+    "id": "w46",
+    "scene": "s04",
+    "text": "kamu",
+    "start": 22.219,
+    "end": 22.52
+  },
+  {
+    "id": "w47",
+    "scene": "s04",
+    "text": "berangkat.",
+    "start": 22.546,
+    "end": 23.148
+  },
+  {
+    "id": "w48",
+    "scene": "s04",
+    "text": "Kiri.",
+    "start": 24.3,
+    "end": 24.76
+  },
+  {
+    "id": "w49",
+    "scene": "s05",
+    "text": "Macet",
+    "start": 26,
+    "end": 26.478
+  },
+  {
+    "id": "w50",
+    "scene": "s05",
+    "text": "di",
+    "start": 26.52,
+    "end": 26.759
+  },
+  {
+    "id": "w51",
+    "scene": "s05",
+    "text": "jalan.",
+    "start": 26.78,
+    "end": 27.258
+  },
+  {
+    "id": "w52",
+    "scene": "s05",
+    "text": "Kanan.",
+    "start": 28.4,
+    "end": 28.86
+  },
+  {
+    "id": "w53",
+    "scene": "s06",
+    "text": "Seberapa",
+    "start": 30,
+    "end": 30.458
+  },
+  {
+    "id": "w54",
+    "scene": "s06",
+    "text": "siap",
+    "start": 30.497,
+    "end": 30.752
+  },
+  {
+    "id": "w55",
+    "scene": "s06",
+    "text": "kamu",
+    "start": 30.774,
+    "end": 31.028
+  },
+  {
+    "id": "w56",
+    "scene": "s06",
+    "text": "sebelum",
+    "start": 31.05,
+    "end": 31.457
+  },
+  {
+    "id": "w57",
+    "scene": "s06",
+    "text": "presentasi.",
+    "start": 31.492,
+    "end": 32.051
+  },
+  {
+    "id": "w58",
+    "scene": "s06",
+    "text": "Kiri.",
+    "start": 33.2,
+    "end": 33.66
+  },
+  {
+    "id": "w59",
+    "scene": "s07",
+    "text": "Pendapat",
+    "start": 34.5,
+    "end": 35.003
+  },
+  {
+    "id": "w60",
+    "scene": "s07",
+    "text": "orang",
+    "start": 35.046,
+    "end": 35.382
+  },
+  {
+    "id": "w61",
+    "scene": "s07",
+    "text": "tentang",
+    "start": 35.411,
+    "end": 35.858
+  },
+  {
+    "id": "w62",
+    "scene": "s07",
+    "text": "kamu.",
+    "start": 35.896,
+    "end": 36.176
+  },
+  {
+    "id": "w63",
+    "scene": "s07",
+    "text": "Kanan.",
+    "start": 37.3,
+    "end": 37.76
+  },
+  {
+    "id": "w64",
+    "scene": "s07",
+    "text": "Dan",
+    "start": 38.1,
+    "end": 38.374
+  },
+  {
+    "id": "w65",
+    "scene": "s07",
+    "text": "yang",
+    "start": 38.397,
+    "end": 38.739
+  },
+  {
+    "id": "w66",
+    "scene": "s07",
+    "text": "ini",
+    "start": 38.769,
+    "end": 39.043
+  },
+  {
+    "id": "w67",
+    "scene": "s07",
+    "text": "paling",
+    "start": 39.067,
+    "end": 39.546
+  },
+  {
+    "id": "w68",
+    "scene": "s07",
+    "text": "sering",
+    "start": 39.587,
+    "end": 40.066
+  },
+  {
+    "id": "w69",
+    "scene": "s07",
+    "text": "bikin",
+    "start": 40.108,
+    "end": 40.518
+  },
+  {
+    "id": "w70",
+    "scene": "s07",
+    "text": "capek.",
+    "start": 40.554,
+    "end": 40.964
+  },
+  {
+    "id": "w71",
+    "scene": "s08",
+    "text": "Coba",
+    "start": 41.5,
+    "end": 41.835
+  },
+  {
+    "id": "w72",
+    "scene": "s08",
+    "text": "lihat.",
+    "start": 41.864,
+    "end": 42.265
+  },
+  {
+    "id": "w73",
+    "scene": "s08",
+    "text": "Yang",
+    "start": 42.6,
+    "end": 42.861
+  },
+  {
+    "id": "w74",
+    "scene": "s08",
+    "text": "bikin",
+    "start": 42.884,
+    "end": 43.197
+  },
+  {
+    "id": "w75",
+    "scene": "s08",
+    "text": "kita",
+    "start": 43.224,
+    "end": 43.485
+  },
+  {
+    "id": "w76",
+    "scene": "s08",
+    "text": "overthinking",
+    "start": 43.507,
+    "end": 44.186
+  },
+  {
+    "id": "w77",
+    "scene": "s08",
+    "text": "hampir",
+    "start": 44.245,
+    "end": 44.61
+  },
+  {
+    "id": "w78",
+    "scene": "s08",
+    "text": "semuanya",
+    "start": 44.642,
+    "end": 45.111
+  },
+  {
+    "id": "w79",
+    "scene": "s08",
+    "text": "numpuk",
+    "start": 45.152,
+    "end": 45.517
+  },
+  {
+    "id": "w80",
+    "scene": "s08",
+    "text": "di",
+    "start": 45.549,
+    "end": 45.706
+  },
+  {
+    "id": "w81",
+    "scene": "s08",
+    "text": "kotak",
+    "start": 45.719,
+    "end": 46.032
+  },
+  {
+    "id": "w82",
+    "scene": "s08",
+    "text": "kanan.",
+    "start": 46.06,
+    "end": 46.373
+  },
+  {
+    "id": "w83",
+    "scene": "s08",
+    "text": "Padahal",
+    "start": 46.8,
+    "end": 47.308
+  },
+  {
+    "id": "w84",
+    "scene": "s08",
+    "text": "tenaga",
+    "start": 47.352,
+    "end": 47.796
+  },
+  {
+    "id": "w85",
+    "scene": "s08",
+    "text": "kita",
+    "start": 47.834,
+    "end": 48.152
+  },
+  {
+    "id": "w86",
+    "scene": "s08",
+    "text": "cuma",
+    "start": 48.179,
+    "end": 48.497
+  },
+  {
+    "id": "w87",
+    "scene": "s08",
+    "text": "benar-benar",
+    "start": 48.524,
+    "end": 49.222
+  },
+  {
+    "id": "w88",
+    "scene": "s08",
+    "text": "kepakai",
+    "start": 49.283,
+    "end": 49.79
+  },
+  {
+    "id": "w89",
+    "scene": "s08",
+    "text": "di",
+    "start": 49.834,
+    "end": 50.025
+  },
+  {
+    "id": "w90",
+    "scene": "s08",
+    "text": "kotak",
+    "start": 50.041,
+    "end": 50.422
+  },
+  {
+    "id": "w91",
+    "scene": "s08",
+    "text": "kiri.",
+    "start": 50.455,
+    "end": 50.772
+  },
+  {
+    "id": "w92",
+    "scene": "s09",
+    "text": "Jadi,",
+    "start": 51.6,
+    "end": 51.907
+  },
+  {
+    "id": "w93",
+    "scene": "s09",
+    "text": "tiap",
+    "start": 51.933,
+    "end": 52.24
+  },
+  {
+    "id": "w94",
+    "scene": "s09",
+    "text": "kali",
+    "start": 52.267,
+    "end": 52.573
+  },
+  {
+    "id": "w95",
+    "scene": "s09",
+    "text": "cemas,",
+    "start": 52.6,
+    "end": 52.968
+  },
+  {
+    "id": "w96",
+    "scene": "s09",
+    "text": "tanya",
+    "start": 53.1,
+    "end": 53.505
+  },
+  {
+    "id": "w97",
+    "scene": "s09",
+    "text": "satu",
+    "start": 53.54,
+    "end": 53.877
+  },
+  {
+    "id": "w98",
+    "scene": "s09",
+    "text": "hal:",
+    "start": 53.907,
+    "end": 54.177
+  },
+  {
+    "id": "w99",
+    "scene": "s09",
+    "text": "ini",
+    "start": 54.4,
+    "end": 54.713
+  },
+  {
+    "id": "w100",
+    "scene": "s09",
+    "text": "di",
+    "start": 54.741,
+    "end": 54.976
+  },
+  {
+    "id": "w101",
+    "scene": "s09",
+    "text": "tanganku,",
+    "start": 54.996,
+    "end": 55.702
+  },
+  {
+    "id": "w102",
+    "scene": "s09",
+    "text": "atau",
+    "start": 55.763,
+    "end": 56.155
+  },
+  {
+    "id": "w103",
+    "scene": "s09",
+    "text": "bukan?",
+    "start": 56.189,
+    "end": 56.659
+  },
+  {
+    "id": "w104",
+    "scene": "s09",
+    "text": "Kalau",
+    "start": 57.2,
+    "end": 57.568
+  },
+  {
+    "id": "w105",
+    "scene": "s09",
+    "text": "bukan,",
+    "start": 57.6,
+    "end": 57.968
+  },
+  {
+    "id": "w106",
+    "scene": "s09",
+    "text": "lepaskan",
+    "start": 58,
+    "end": 58.552
+  },
+  {
+    "id": "w107",
+    "scene": "s09",
+    "text": "hasilnya.",
+    "start": 58.6,
+    "end": 59.152
+  },
+  {
+    "id": "w108",
+    "scene": "s09",
+    "text": "Kalau",
+    "start": 59.5,
+    "end": 59.857
+  },
+  {
+    "id": "w109",
+    "scene": "s09",
+    "text": "iya,",
+    "start": 59.888,
+    "end": 60.126
+  },
+  {
+    "id": "w110",
+    "scene": "s09",
+    "text": "kerjakan",
+    "start": 60.147,
+    "end": 60.683
+  },
+  {
+    "id": "w111",
+    "scene": "s09",
+    "text": "sebaik",
+    "start": 60.729,
+    "end": 61.146
+  },
+  {
+    "id": "w112",
+    "scene": "s09",
+    "text": "mungkin.",
+    "start": 61.182,
+    "end": 61.659
+  }
+]

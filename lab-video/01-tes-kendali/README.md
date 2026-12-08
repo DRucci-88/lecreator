@@ -15,7 +15,7 @@ Folder eksperimen. **Bukan episode resmi.** Tujuannya mencoba alur pembuatan vid
 - [ ] Uji 1: Narasi ElevenLabs
 - [ ] Uji 2: Caption dari timestamp narasi
 - [ ] Uji 4: Musik + finishing audio (FFmpeg)
-- [ ] Uji 5 (opsional): Remotion sebagai pembanding
+- [x] Uji 5: Remotion. Sudah dirender di Windows (`remotion/out/lab01-remotion.mp4`, 65 detik). Tabel perbandingan di `remotion/README.md` belum diisi.
 
 ## Struktur proyek `hyperframes/`
 ```

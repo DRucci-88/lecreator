@@ -8,6 +8,7 @@ Minimax
 
 FFmpeg
 - [FFmpeg/FFmpeg: Mirror of https://git.ffmpeg.org/ffmpeg.git](https://github.com/FFmpeg/FFmpeg)
+- [Chocolatey Software | FFmpeg 9.1.0](https://community.chocolatey.org/packages/ffmpeg)
 - Collection of libraries and tools to process multimedia content such as audio, video, subtitles and related metadata
 - Motong, gabung, volume suara
 
@@ -63,11 +64,30 @@ contoh aturan skill:
 - Obsidian - Akatsuki Red
 - Caption Maks Y 1500
 
----------------
-- Forma: https://github.com/wrong-nebula/forma
-- CLI-Anything: https://github.com/HKUDS/CLI-Anything
+---
 
----------------------------
+Daftar Anda sebenarnya terbagi menjadi tiga kelompok: **mesin render**, **pendukung**, dan **opsional untuk nanti**.
+
+**Mesin render (pilih satu untuk mulai)**
+
+- **HyperFrames**: menurut saya ini kandidat terkuat untuk mulai. Video ditulis sebagai komposisi HTML dengan atribut data untuk waktu dan track, lalu renderer mengambil tiap frame lewat headless Chrome dan meng-encode-nya dengan FFmpeg, jadi input yang sama selalu menghasilkan output yang sama. Cara ini cocok dengan latar Anda sebagai engineer. GSAP didukung sebagai salah satu opsi animasi, begitu juga audio lewat elemen `<audio>` dan caption kinetik. Sudah ada plugin Claude Code (`claude plugin install hyperframes@hyperframes`) dengan `/hyperframes` sebagai pintu masuk, dan lisensinya Apache 2.0. Satu catatan untuk Windows: aplikasi Studio tersedia untuk Windows, tetapi halaman repo tidak menyebut secara eksplisit bahwa CLI-nya jalan di Windows. Kalau CLI bermasalah di Windows, coba jalankan di laptop Ubuntu. [github.com](https://github.com/heygen-com/hyperframes)
+- **Remotion**: lebih matang untuk template berbasis data dan batch render, tapi fungsinya **tumpang tindih** dengan HyperFrames. Jangan belajar dua-duanya sekaligus. Jadikan pembanding saja: render storyboard yang sama, lalu bandingkan hasilnya. Soal lisensi, Remotion gratis untuk individu dan perusahaan for-profit dengan maksimal 3 karyawan, jadi aman untuk side hustle Anda. [github.com](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md)
+
+**Pendukung (hampir pasti dipakai)**
+
+- **FFmpeg**: wajib. HyperFrames sendiri sudah membutuhkannya. Di luar itu, FFmpeg dipakai untuk normalisasi audio, mencampur musik dengan narasi, dan memotong Shorts.
+- **GSAP**: bukan tools terpisah, melainkan library animasi yang dipakai _di dalam_ HyperFrames. Pilihan yang tepat.
+- **gsap-skills**: berguna karena Claude Code akan menulis animasi GSAP yang lebih benar. Pasang bersama plugin HyperFrames.
+- **whisper.cpp**: untuk narasi dengan suara AI, Anda mungkin tidak terlalu membutuhkannya, karena teks naskahnya sudah ada dan ElevenLabs bisa memberi timestamp per karakter. whisper.cpp jadi penting saat Anda merekam **suara sendiri** (misalnya seri _Bicara Itu Ada Seninya_). Untuk bahasa Indonesia, pakai model _medium_ atau _large_.
+
+**Opsional, untuk nanti**
+
+- **auto-editor**: hanya berguna untuk rekaman suara atau video manusia, karena tugasnya membuang jeda dan napas. Narasi TTS tidak punya jeda kosong, jadi alat ini belum perlu sekarang.
+- **yt-dlp**: oke untuk menyimpan video referensi dan mempelajarinya secara pribadi. Jangan pernah memakai ulang footage hasil download di konten Anda.
+- **Reanimate**: menarik untuk belajar "kenapa animasi ini terasa enak" (timing dan easing). Tapi butuh Bun, hanya untuk macOS atau Linux (Windows belum diuji), dan baru dites dengan Claude Code, jadi jalankan di laptop Ubuntu. Pakai untuk mempelajari teknik, bukan untuk mengkloning animasi khas orang lain. Penulisnya sendiri mengingatkan bahwa font, gambar, dan kode dari situs lain tetap milik pemiliknya. [github.com](https://github.com/NiazMorshed2007/reanimate)
+
+---
+
 
 Sambil menunggu, ini jawaban pertanyaan Anda: kalau chat seperti ini bisa menjalankan sub-agent, Project untuk apa?
 

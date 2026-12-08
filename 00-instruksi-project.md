@@ -68,10 +68,12 @@ File ini adalah pintu masuk. File lain di bawah ini dibaca **sesuai kebutuhan ta
 | `<buku>/catatan-saya/` | Catatan baca dan jawaban refleksi Rucci (**prioritas tertinggi** untuk contoh dan opini) | Selalu, sebelum menulis naskah |
 | `<buku>/episode/NN-judul/` | Semua file satu episode (brief, naskah, storyboard, rilis, evaluasi) | Mengerjakan episode tersebut |
 | `D:\lebooks\` | File buku (PDF) | Mengecek kutipan, angka, atau nama yang bertanda [CEK] |
+| `lab-video/` | Eksperimen tools video (HyperFrames vs Remotion, TTS). Bukan episode resmi | Hanya kalau diminta membahas tools/render |
+| `CLAUDE.md` | Ringkasan proyek dalam bahasa Inggris untuk Claude Code | Tidak perlu dibaca di Claude Project |
 
 Buku aktif saat ini: `filosofi-teras/` dan `bicara-itu-ada-seninya/`.
 
-Untuk buku hasil scan (PDF tanpa teks), teks hasil OCR ada di `<buku>/sumber/teks-ocr.txt`. Pakai untuk mencari bagian buku, tetapi angka dan ejaan dari OCR tetap harus dicocokkan ke PDF.
+Untuk buku hasil scan (PDF tanpa teks), teks hasil OCR ada di `<buku>/sumber/teks-ocr.txt`. Pakai untuk mencari bagian buku, tetapi angka dan ejaan dari OCR tetap harus dicocokkan ke PDF. Folder `sumber/` hanya ada di laptop Rucci (tidak ikut ke GitHub).
 
 Aturan:
 - **Abaikan `lecreator-notes.md`**: itu coretan pribadi Rucci, bukan acuan atau referensi untuk pekerjaan apa pun. Jangan dibaca kecuali Rucci memintanya secara langsung.

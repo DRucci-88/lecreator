@@ -1,0 +1,57 @@
+# ============================================================
+# lecreator — .gitignore
+# Repo ini PUBLIC di GitHub: jangan commit teks buku, secret, atau media besar.
+# ============================================================
+
+# --- Teks / file buku (berhak cipta — simpan lokal saja) ---
+**/sumber/
+*.pdf
+*.epub
+
+# --- Dependencies & output build ---
+node_modules/
+out/
+dist/
+.hyperframes/
+.thumbnails/
+
+# --- Media (besar & bisa dibuat ulang) ---
+**/render/
+**/public/audio/
+**/assets/audio/
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.flac
+
+# --- Eksperimen Python / LLM TTS ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# --- Obsidian (state per perangkat) ---
+.obsidian/workspace*.json
+.obsidian/cache
+
+# --- Claude Code (file pribadi) ---
+CLAUDE.local.md
+.claude/settings.local.json
+
+# --- Secret & sampah OS ---
+.env
+.env.*
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

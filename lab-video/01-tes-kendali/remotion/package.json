@@ -1,0 +1,25 @@
+{
+  "name": "lab01-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 01 Tes Kendali — versi Remotion (pembanding HyperFrames)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render TesKendali out/lab01-remotion.mp4",
+    "still": "remotion still TesKendali out/still.png --frame=1500",
+    "typecheck": "tsc --noEmit",
+    "tts": "node tools/tts-elevenlabs.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "lucide-react": "1.89.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
