@@ -1,0 +1,169 @@
+{
+  "episode": "lab-01-tes-kendali",
+  "source": "Filosofi Teras, Bab 4 (Dikotomi Kendali), ide #7",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "style": {
+    "background": "#F4EBDD",
+    "text": "#2B2B2B",
+    "left_box": {
+      "label": "DI TANGANKU",
+      "color": "#6F9A7A"
+    },
+    "right_box": {
+      "label": "BUKAN DI TANGANKU",
+      "color": "#C65D3B"
+    },
+    "font": "Plus Jakarta Sans",
+    "icons": "lucide",
+    "safe_zone": {
+      "bottom_pct": 20,
+      "right_px": 140
+    },
+    "caption": {
+      "mode": "word-highlight",
+      "y_range": [
+        300,
+        500
+      ],
+      "highlight": "#C65D3B"
+    }
+  },
+  "audio": {
+    "voice_id": "[ISI: id suara ElevenLabs / Gemini TTS]",
+    "music": "[ISI: file lo-fi dari YouTube Audio Library]",
+    "music_gain_db": -20,
+    "sfx": {
+      "card_in": "whoosh",
+      "card_drop": "thunk",
+      "countdown": "tick"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "section": "hook",
+      "narration": "Tes sepuluh detik. Ini dalam kendalimu… atau bukan?",
+      "duration_hint_s": 4,
+      "visual": "Teks besar di tengah layar krem",
+      "on_screen_text": [
+        "TES 10 DETIK",
+        "Ini dalam kendalimu… atau bukan?"
+      ],
+      "animation": "Huruf muncul stagger 0.03s, tanda tanya berdenyut"
+    },
+    {
+      "id": "s02",
+      "section": "setup",
+      "narration": "Hampir dua ribu tahun lalu, Epictetus, filsuf yang pernah jadi budak, membagi hidup ke dalam dua kotak. Kiri: yang tergantung pada kita. Kanan: yang bukan.",
+      "duration_hint_s": 11.5,
+      "visual": "Ornamen pilar teras + nama Epictetus, lalu dua kotak naik dari bawah",
+      "on_screen_text": [
+        "Epictetus",
+        "±50–135 M"
+      ],
+      "animation": "Pilar fade-up; kotak slide-up back.out saat kata 'dua kotak'; label menyala saat 'kiri' dan 'kanan'"
+    },
+    {
+      "id": "s03",
+      "section": "quiz",
+      "component": "QuizCard",
+      "narration": "Chat kamu dibaca, tapi nggak dibalas. (jeda) Kanan. Balasan dia, urusan dia.",
+      "duration_hint_s": 6,
+      "card": {
+        "label": "Dibaca, nggak dibalas",
+        "icon": "message-circle-check",
+        "target": "right"
+      }
+    },
+    {
+      "id": "s04",
+      "section": "quiz",
+      "component": "QuizCard",
+      "narration": "Jam berapa kamu berangkat. (jeda) Kiri.",
+      "duration_hint_s": 4.5,
+      "card": {
+        "label": "Jam berangkatmu",
+        "icon": "alarm-clock",
+        "target": "left"
+      }
+    },
+    {
+      "id": "s05",
+      "section": "quiz",
+      "component": "QuizCard",
+      "narration": "Macet di jalan. (jeda) Kanan.",
+      "duration_hint_s": 4,
+      "card": {
+        "label": "Macet di jalan",
+        "icon": "car",
+        "target": "right"
+      }
+    },
+    {
+      "id": "s06",
+      "section": "quiz",
+      "component": "QuizCard",
+      "narration": "Seberapa siap kamu sebelum presentasi. (jeda) Kiri.",
+      "duration_hint_s": 4.5,
+      "card": {
+        "label": "Persiapan presentasimu",
+        "icon": "presentation",
+        "target": "left"
+      }
+    },
+    {
+      "id": "s07",
+      "section": "quiz",
+      "component": "QuizCard",
+      "narration": "Pendapat orang tentang kamu. (jeda) Kanan. Dan yang ini paling sering bikin capek.",
+      "duration_hint_s": 7,
+      "card": {
+        "label": "Pendapat orang tentangmu",
+        "icon": "messages-square",
+        "target": "right",
+        "size": "large",
+        "heavy_drop": true
+      },
+      "extra": "Kotak kanan squash; 3–4 gelembung kecil 'katanya…' keluar terus"
+    },
+    {
+      "id": "s08",
+      "section": "insight",
+      "narration": "Coba lihat. Yang bikin kita overthinking hampir semuanya numpuk di kotak kanan. Padahal tenaga kita cuma benar-benar kepakai di kotak kiri.",
+      "duration_hint_s": 10,
+      "visual": "Kotak kanan meluap, kotak kiri rapi, ikon baterai",
+      "on_screen_text": [
+        "Tenagamu kepakai di sini ←"
+      ],
+      "animation": "Zoom-out 1.1→1; kartu tambahan berjatuhan ke kanan saat 'numpuk'; kanan meredup 0.35, kiri glow + baterai terisi saat 'kotak kiri'"
+    },
+    {
+      "id": "s09",
+      "section": "close",
+      "narration": "Jadi, tiap kali cemas, tanya satu hal: ini di tanganku, atau bukan? Kalau bukan, lepaskan hasilnya. Kalau iya, kerjakan sebaik mungkin.",
+      "duration_hint_s": 10.5,
+      "on_screen_text": [
+        "Ini di tanganku, atau bukan?",
+        "Bukan → lepaskan hasilnya",
+        "Iya → kerjakan sebaik mungkin"
+      ],
+      "animation": "Kotak fade-out; pertanyaan per kata; dua baris slide dari kiri (hijau) dan kanan (terakota)"
+    },
+    {
+      "id": "s10",
+      "section": "end_card",
+      "narration": null,
+      "duration_hint_s": 3,
+      "on_screen_text": [
+        "Dikotomi kendali — dari Filosofi Teras, Henry Manampiring",
+        "Kiri atau kanan? Tulis di komentar"
+      ],
+      "animation": "Fade-in sederhana, musik naik sebentar"
+    }
+  ],
+  "note": "duration_hint_s = perkiraan dari panjang narasi (total ±65 s). Durasi final mengikuti narasi ElevenLabs via hyperframes/tools/apply-timing.mjs."
+}

@@ -15,7 +15,7 @@
               "state": {
                 "file": "lecreator-notes.md",
                 "mode": "source",
-                "source": false
+                "source": true
               },
               "icon": "lucide-file",
               "title": "lecreator-notes"
@@ -27,16 +27,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "00-instruksi-project.md",
+                "file": "02-workflow-produksi.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00-instruksi-project"
+              "title": "02-workflow-produksi"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -114,7 +113,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "00-instruksi-project.md",
+                "file": "lecreator-notes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -133,7 +132,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "00-instruksi-project.md",
+                "file": "lecreator-notes.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -176,7 +175,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "00-instruksi-project.md",
+                "file": "lecreator-notes.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -203,11 +202,26 @@
       "bases:Create new base": false
     }
   },
-  "active": "8a7aa4794f626299",
+  "active": "aa3782dac6cc7b5a",
   "lastOpenFiles": [
-    "lecreator-notes.md",
-    "00-instruksi-project.md",
+    "lab-video/01-tes-kendali/storyboard.json",
+    "lab-video/01-tes-kendali/storyboard.md",
+    "lab-video/01-tes-kendali/naskah.md",
+    "lab-video/01-tes-kendali/README.md",
+    "lab-video/01-tes-kendali",
+    "lab-video",
     "02-workflow-produksi.md",
+    "00-instruksi-project.md",
+    "filosofi-teras/00-peta-buku.md",
+    "filosofi-teras/bab/bab-05-ide.md",
+    "lecreator-notes.md",
+    "filosofi-teras/bab/bab-01-ide.md",
+    "filosofi-teras/01-rencana-seri.md",
+    "filosofi-teras/bab/bab-08-ide.md",
+    "filosofi-teras/bab/bab-09-ide.md",
+    "filosofi-teras/bab/bab-07-ide.md",
+    "filosofi-teras/bab/bab-06-ide.md",
+    "filosofi-teras/bab/bab-03-ide.md",
     "sedFt0Ptf",
     "sed74ySCS",
     "bicara-itu-ada-seninya/bab/bab-05-ide.md",
@@ -222,11 +236,6 @@
     "bicara-itu-ada-seninya/episode",
     "bicara-itu-ada-seninya/catatan-saya",
     "bicara-itu-ada-seninya/bab",
-    "bicara-itu-ada-seninya",
-    "sed6YtNPh",
-    "sed7v9SG0",
-    "filosofi-teras/00-peta-buku.md",
-    "filosofi-teras/01-rencana-seri.md",
-    "filosofi-teras/bab/bab-01-ide.md"
+    "bicara-itu-ada-seninya"
   ]
 }

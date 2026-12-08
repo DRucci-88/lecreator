@@ -1,0 +1,112 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 800;
+      src: url("assets/fonts/pjs-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 600;
+      src: url("assets/fonts/pjs-600.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #2b2b2b;
+    }
+    #p-all {
+      position: absolute;
+      inset: 0;
+    }
+    .p-small {
+      position: absolute;
+      left: 120px;
+      width: 768px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 42px;
+      color: #5c5246;
+    }
+    #p-a {
+      top: 360px;
+    }
+    #p-b {
+      top: 420px;
+    }
+    #p-big {
+      position: absolute;
+      left: 120px;
+      top: 520px;
+      width: 768px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 88px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    #p-big .w {
+      display: inline-block;
+      margin: 0 0.1em;
+    }
+    #p-big .accent {
+      color: #b3502e;
+    }
+    .rule {
+      position: absolute;
+      left: 140px;
+      width: 620px;
+      height: 86px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-left: 26px;
+      font-weight: 800;
+      font-size: 36px;
+      color: #ffffff;
+    }
+    .rule .tag {
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    #p-r1 {
+      top: 880px;
+      background: #b3502e;
+    }
+    #p-r2 {
+      top: 984px;
+      background: #4e7a5b;
+    }
+  </style>
+  <div id="root" data-composition-id="penutup" data-width="1080" data-height="1920">
+    <div id="p-all">
+      <div id="p-a" class="p-small">Jadi, tiap kali cemas,</div>
+      <div id="p-b" class="p-small">tanya satu hal:</div>
+      <div id="p-big">
+        <span class="w">Ini</span><span class="w">di</span><span class="w">tanganku,</span><br /><span class="w accent">atau</span><span
+          class="w accent"
+          >bukan?</span
+        >
+      </div>
+      <div id="p-r1" class="rule"><span class="tag">Bukan →</span> lepaskan hasilnya</div>
+      <div id="p-r2" class="rule"><span class="tag">Iya →</span> kerjakan sebaik mungkin</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Waktu lokal (adegan mulai di 51.5 s video)
+    const T = { a: 0.1, b: 1.6, big: 2.9, r1: 5.7, r2: 8.0, out: 10.15 };
+
+    tl.fromTo("#p-a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.a);
+    tl.fromTo("#p-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.b);
+    gsap.utils.toArray("#p-big .w").forEach((w, i) => {
+      tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, T.big + i * 0.42);
+    });
+    tl.fromTo("#p-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, T.r1);
+    tl.fromTo("#p-r2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, T.r2);
+    tl.to("#p-all", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, T.out);
+    window.__timelines["penutup"] = tl;
+  </script>
+</template>

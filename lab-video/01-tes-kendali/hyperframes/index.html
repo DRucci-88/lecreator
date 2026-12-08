@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP disimpan lokal supaya render tidak butuh internet -->
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #f4ebdd;
+        --ink: #2b2b2b;
+        --sage: #4e7a5b;
+        --terra: #b3502e;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+      /* Latar krem + tekstur kertas tipis (deterministik, tanpa random) */
+      #paper {
+        position: absolute;
+        inset: 0;
+        background-color: var(--ground);
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+        z-index: 0;
+      }
+      #teras {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      #teras .col {
+        position: absolute;
+        top: 250px;
+        width: 90px;
+        height: 1000px;
+        fill: rgba(122, 106, 85, 0.1);
+      }
+      #lantai {
+        position: absolute;
+        left: 0;
+        top: 1250px;
+        width: 1080px;
+        height: 670px;
+        background: linear-gradient(180deg, rgba(122, 106, 85, 0.1) 0px, rgba(122, 106, 85, 0.1) 14px, rgba(122, 106, 85, 0.05) 14px, rgba(122, 106, 85, 0) 260px);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="65"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="paper"></div>
+      <!-- Ornamen teras (dekoratif, tetap di semua adegan) -->
+      <div id="teras" data-layout-ignore>
+        <svg class="col" style="left: 18px" viewBox="0 0 90 1000" data-layout-ignore>
+          <rect x="0" y="0" width="90" height="16" rx="3" />
+          <rect x="8" y="22" width="74" height="20" rx="3" />
+          <rect x="14" y="50" width="62" height="880" rx="4" />
+          <rect x="8" y="938" width="74" height="22" rx="3" />
+          <rect x="0" y="966" width="90" height="34" rx="3" />
+          <path d="M30 70v840M45 70v840M60 70v840" stroke="#f4ebdd" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <svg class="col" style="left: 972px" viewBox="0 0 90 1000" data-layout-ignore>
+          <rect x="0" y="0" width="90" height="16" rx="3" />
+          <rect x="8" y="22" width="74" height="20" rx="3" />
+          <rect x="14" y="50" width="62" height="880" rx="4" />
+          <rect x="8" y="938" width="74" height="22" rx="3" />
+          <rect x="0" y="966" width="90" height="34" rx="3" />
+          <path d="M30 70v840M45 70v840M60 70v840" stroke="#f4ebdd" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div id="lantai"></div>
+      </div>
+
+      <!-- Adegan (lane 1, berurutan) -->
+      <div
+        id="hook"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="kotak"
+        data-composition-id="kotak"
+        data-composition-src="compositions/kotak.html"
+        data-start="4"
+        data-duration="47.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="penutup"
+        data-composition-id="penutup"
+        data-composition-src="compositions/penutup.html"
+        data-start="51.5"
+        data-duration="10.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="endcard"
+        data-composition-id="endcard"
+        data-composition-src="compositions/endcard.html"
+        data-start="62"
+        data-duration="3"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+
+      <!-- Caption narasi (lane 2). Dibuat ulang oleh tools/build-captions.mjs dari subs/words.json -->
+      <div
+        id="captions"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="62"
+        data-track-index="2"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+
+      <!-- Narasi: aktifkan setelah file audio dari ElevenLabs ada (lihat README) -->
+      <!--
+      <audio id="narasi" class="clip" src="assets/audio/narasi.mp3" data-start="0" data-track-index="3" data-volume="1"></audio>
+      -->
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

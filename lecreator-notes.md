@@ -1,13 +1,67 @@
+
+
 Voice Over:
 elevenlabs
 Goggle AI Studio
 
-Remotions
-
 Minimax
 
 FFmpeg
+- [FFmpeg/FFmpeg: Mirror of https://git.ffmpeg.org/ffmpeg.git](https://github.com/FFmpeg/FFmpeg)
+- Collection of libraries and tools to process multimedia content such as audio, video, subtitles and related metadata
+- Motong, gabung, volume suara
 
+hyperframes
+- [heygen-com/hyperframes: Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.](https://github.com/heygen-com/hyperframes)
+- Web based video (html, css, js) into animations MP4
+- Describe video, footage, remake video, cut or add captions.
+
+remotion
+- [remotion-dev/remotion: 🎥 Make videos programmatically with React](https://github.com/remotion-dev/remotion)
+- Motion Graphic
+- Make videos agentically, interactively, programmatically
+- Design system, Bacth rendering, Application
+
+GSAP
+- [greensock/GSAP: GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.](https://github.com/greensock/GSAP)
+- Robust Javascript animations library for professional
+
+ggml-org/whisper.cpp
+- [ggml-org/whisper.cpp: Port of OpenAI's Whisper model in C/C++](https://github.com/ggml-org/whisper.cpp)
+- Caption otomatis
+- Automatic speech recognition (ASR) model
+- high-performance C/C++ port
+
+GSAP-skills
+- [greensock/gsap-skills: Official AI skills for GSAP. These skills teach AI coding agents how to correctly use GSAP (GreenSock Animation Platform), including best practices, common animation patterns, and plugin usage.](https://github.com/greensock/gsap-skills)
+- Official AI skills for [GSAP](https://gsap.com/) (GreenSock Animation Platform). 
+- They teach agents correct GSAP usage: core API, timelines, ScrollTrigger, plugins, React/Vue/Svelte, vanilla JS and performance.
+
+WyattBlue/auto-editor
+- [WyattBlue/auto-editor: Effort free video editing!](https://github.com/WyattBlue/auto-editor)
+- Potong jeda & nafas
+- Video jadi padat, otomatis
+
+yt-dlp/yt-dlp
+- [yt-dlp/yt-dlp: A feature-rich command-line audio/video downloader](https://github.com/yt-dlp/yt-dlp)
+- Download video referensi
+
+Reanimate
+- [NiazMorshed2007/reanimate: A Claude Code skill that reverse-engineers any animation frame by frame, then proves the copy moves the same.](https://github.com/NiazMorshed2007/reanimate)
+- Skill claude untuk membongkar animasi lalu rebuild pake CSS, GSAP, three.js
+- Pencocokan frame per frame sampai mirip dengan asli nya.
+
+Aturan Skill:
+1. Ukuran Video
+2. Warna Brand
+3. Font
+4. Batas Caption
+5. Gaya ngomong
+
+contoh aturan skill:
+- 1080x1920 - 30fps
+- Obsidian - Akatsuki Red
+- Caption Maks Y 1500
 
 ---------------
 - Forma: https://github.com/wrong-nebula/forma

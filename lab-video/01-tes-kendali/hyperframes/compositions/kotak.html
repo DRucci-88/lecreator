@@ -1,0 +1,543 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 800;
+      src: url("assets/fonts/pjs-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 600;
+      src: url("assets/fonts/pjs-600.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #2b2b2b;
+    }
+    #k-all,
+    #k-stage {
+      position: absolute;
+      inset: 0;
+    }
+    #k-stage {
+      transform-origin: 504px 620px;
+    }
+    svg.ic {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---------- Epictetus ---------- */
+    #k-epi {
+      position: absolute;
+      left: 120px;
+      top: 296px;
+      width: 768px;
+      height: 290px;
+      text-align: center;
+    }
+    #k-epi-when {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 768px;
+      font-weight: 600;
+      font-size: 34px;
+      color: #7a6a55;
+    }
+    #k-epi-pillar {
+      position: absolute;
+      left: 344px;
+      top: 54px;
+      width: 80px;
+      height: 96px;
+      color: #7a6a55;
+    }
+    #k-epi-name {
+      position: absolute;
+      left: 0;
+      top: 156px;
+      width: 768px;
+      font-weight: 800;
+      font-size: 80px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    #k-epi-name span {
+      display: inline-block;
+    }
+    #k-epi-sub {
+      position: absolute;
+      left: 0;
+      top: 248px;
+      width: 768px;
+      font-weight: 600;
+      font-size: 32px;
+      color: #5c5246;
+    }
+
+    /* ---------- Kotak ---------- */
+    .box {
+      position: absolute;
+      top: 600px;
+      width: 370px;
+      height: 235px;
+    }
+    #k-boxL {
+      left: 120px;
+    }
+    #k-boxR {
+      left: 518px;
+    }
+    .box-in {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      border: 4px solid;
+      transform-origin: 50% 100%;
+    }
+    #k-boxL-in {
+      border-color: #4e7a5b;
+      background: rgba(78, 122, 91, 0.1);
+    }
+    #k-boxR-in {
+      border-color: #b3502e;
+      background: rgba(179, 80, 46, 0.1);
+    }
+    .box-head {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: 12px;
+      height: 56px;
+      border-radius: 20px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #k-boxL .box-head {
+      background: #4e7a5b;
+    }
+    #k-boxR .box-head {
+      background: #b3502e;
+    }
+    .chip {
+      position: absolute;
+      left: 21px;
+      width: 320px;
+      height: 44px;
+      border-radius: 22px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 14px;
+      font-weight: 600;
+      font-size: 28px;
+      box-shadow: 0 4px 10px rgba(60, 40, 20, 0.08);
+    }
+    .chip svg {
+      width: 26px;
+      height: 26px;
+      flex: none;
+    }
+    #k-boxL .chip svg {
+      color: #4e7a5b;
+    }
+    #k-boxR .chip svg {
+      color: #b3502e;
+    }
+    .slot0 {
+      top: 80px;
+    }
+    .slot1 {
+      top: 130px;
+    }
+    .slot2 {
+      top: 180px;
+    }
+    #k-batt-track {
+      width: 196px;
+      height: 14px;
+      border-radius: 7px;
+      background: #e3d6c3;
+      overflow: hidden;
+    }
+    #k-batt-fill {
+      width: 196px;
+      height: 14px;
+      background: #4e7a5b;
+      transform-origin: 0 50%;
+    }
+    .shadow {
+      position: absolute;
+      top: 846px;
+      width: 350px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(60, 40, 20, 0.1);
+    }
+
+    /* ---------- Kartu kuis ---------- */
+    .card {
+      position: absolute;
+      left: 204px;
+      top: 340px;
+      width: 600px;
+      height: 200px;
+      border-radius: 36px;
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(60, 40, 20, 0.12);
+    }
+    .card-icon {
+      position: absolute;
+      left: 28px;
+      top: 52px;
+      width: 96px;
+      height: 96px;
+      border-radius: 48px;
+      background: #f4ebdd;
+      color: #2b2b2b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-icon svg {
+      width: 54px;
+      height: 54px;
+    }
+    .card-label {
+      position: absolute;
+      left: 144px;
+      top: 0;
+      width: 316px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    .ring {
+      position: absolute;
+      left: 480px;
+      top: 54px;
+      width: 92px;
+      height: 92px;
+    }
+    .ring circle {
+      fill: none;
+      stroke-width: 8;
+    }
+    .ring .tr {
+      stroke: #e3d6c3;
+    }
+    .ring .pr {
+      stroke: #b3502e;
+      stroke-linecap: round;
+    }
+    .ring text {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      fill: #2b2b2b;
+    }
+
+    /* ---------- "katanya…" ---------- */
+    .bub {
+      position: absolute;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 26px 26px 26px 6px;
+      background: #ffffff;
+      color: #b3502e;
+      font-weight: 600;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 6px 14px rgba(60, 40, 20, 0.1);
+    }
+
+    /* ---------- Tumpukan (dekoratif, tanpa teks) ---------- */
+    .pile {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 36px;
+      background: #ffffff;
+      color: #b3502e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(60, 40, 20, 0.12);
+    }
+    .pile svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    /* ---------- Label tenaga ---------- */
+    #k-energy {
+      position: absolute;
+      left: 120px;
+      top: 372px;
+      width: 370px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1.12;
+      color: #4e7a5b;
+    }
+    #k-energy span {
+      display: inline-block;
+      margin: 0 0.1em;
+    }
+    #k-arrow {
+      position: absolute;
+      left: 273px;
+      top: 500px;
+      width: 64px;
+      height: 64px;
+      color: #4e7a5b;
+    }
+  </style>
+
+  <div id="root" data-composition-id="kotak" data-width="1080" data-height="1920">
+    <div id="k-all">
+      <div id="k-stage">
+        <!-- Epictetus -->
+        <div id="k-epi">
+          <div id="k-epi-when">Hampir 2.000 tahun lalu</div>
+          <svg id="k-epi-pillar" viewBox="0 0 80 96">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10h64M14 18h52" />
+              <path d="M20 22v56M33 22v56M47 22v56M60 22v56" />
+              <path d="M14 82h52M8 90h64" />
+            </g>
+          </svg>
+          <div id="k-epi-name">
+            <span>E</span><span>p</span><span>i</span><span>c</span><span>t</span><span>e</span><span>t</span><span>u</span><span>s</span>
+          </div>
+          <div id="k-epi-sub">filsuf Stoa · pernah jadi budak</div>
+        </div>
+
+        <!-- Bayangan lantai (dekoratif) -->
+        <div class="shadow" style="left: 130px" data-layout-ignore></div>
+        <div class="shadow" style="left: 528px" data-layout-ignore></div>
+
+        <!-- Kotak kiri -->
+        <div id="k-boxL" class="box">
+          <div id="k-boxL-in" class="box-in">
+            <div class="box-head">DI TANGANKU</div>
+            <div id="k-chip2" class="chip slot0">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M5 3 2 6" /><path d="m22 6-3-3" /><path d="M6.38 18.7 4 21" /><path d="M17.64 18.67 20 21" /></svg>
+              Jam berangkat
+            </div>
+            <div id="k-chip4" class="chip slot1">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
+              Persiapanmu
+            </div>
+            <div id="k-batt" class="chip slot2">
+              <svg class="ic" viewBox="0 0 24 24"><path d="m11 7-3 5h4l-3 5" /><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /><path d="M22 14v-4" /><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg>
+              <div id="k-batt-track"><div id="k-batt-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kotak kanan + tumpukan -->
+        <div id="k-right">
+          <div id="k-boxR" class="box">
+            <div id="k-boxR-in" class="box-in">
+              <div class="box-head">BUKAN DI TANGANKU</div>
+              <div id="k-chip1" class="chip slot0">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="m16 9-5.5 5.5L8 12" /></svg>
+                Nggak dibalas
+              </div>
+              <div id="k-chip3" class="chip slot1">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg>
+                Macet
+              </div>
+              <div id="k-chip5" class="chip slot2">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg>
+                Pendapat orang
+              </div>
+            </div>
+          </div>
+          <div id="k-pile" data-layout-ignore data-layout-allow-overlap data-layout-allow-overflow>
+            <div class="pile" style="left: 540px; top: 556px"><svg class="ic" viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="M16 14v6" /><path d="M8 14v6" /><path d="M12 16v6" /></svg></div>
+            <div class="pile" style="left: 612px; top: 540px"><svg class="ic" viewBox="0 0 24 24"><path d="M16 17h6v-6" /><path d="m22 17-8.5-8.5-5 5L2 7" /></svg></div>
+            <div class="pile" style="left: 684px; top: 552px"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></div>
+            <div class="pile" style="left: 756px; top: 538px"><svg class="ic" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></div>
+            <div class="pile" style="left: 578px; top: 484px"><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg></div>
+            <div class="pile" style="left: 652px; top: 476px"><svg class="ic" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2" /><circle cx="12" cy="12" r="2" /><path d="M6 12h.01M18 12h.01" /></svg></div>
+            <div class="pile" style="left: 724px; top: 480px"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></div>
+          </div>
+        </div>
+
+        <!-- "katanya…" -->
+        <div id="k-bub1" class="bub" style="left: 540px; top: 520px">katanya…</div>
+        <div id="k-bub2" class="bub" style="left: 690px; top: 470px">katanya…</div>
+        <div id="k-bub3" class="bub" style="left: 560px; top: 410px">katanya…</div>
+        <div id="k-bub4" class="bub" style="left: 700px; top: 360px">katanya…</div>
+
+        <!-- Kartu kuis (komponen QuizCard: ikon + label + cincin hitung mundur) -->
+        <div id="k-card1" class="card">
+          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /><path d="m16 9-5.5 5.5L8 12" /></svg></div>
+          <div class="card-label">Chat dibaca, nggak dibalas</div>
+          <svg class="ring" viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38" /><g transform="rotate(-90 46 46)"><circle id="k-ring1" class="pr" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8" /></g><text x="46" y="60" text-anchor="middle">?</text></svg>
+        </div>
+        <div id="k-card2" class="card">
+          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2" /><path d="M5 3 2 6" /><path d="m22 6-3-3" /><path d="M6.38 18.7 4 21" /><path d="M17.64 18.67 20 21" /></svg></div>
+          <div class="card-label">Jam berapa kamu berangkat</div>
+          <svg class="ring" viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38" /><g transform="rotate(-90 46 46)"><circle id="k-ring2" class="pr" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8" /></g><text x="46" y="60" text-anchor="middle">?</text></svg>
+        </div>
+        <div id="k-card3" class="card">
+          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg></div>
+          <div class="card-label">Macet di jalan</div>
+          <svg class="ring" viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38" /><g transform="rotate(-90 46 46)"><circle id="k-ring3" class="pr" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8" /></g><text x="46" y="60" text-anchor="middle">?</text></svg>
+        </div>
+        <div id="k-card4" class="card">
+          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></div>
+          <div class="card-label">Seberapa siap kamu presentasi</div>
+          <svg class="ring" viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38" /><g transform="rotate(-90 46 46)"><circle id="k-ring4" class="pr" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8" /></g><text x="46" y="60" text-anchor="middle">?</text></svg>
+        </div>
+        <div id="k-card5" class="card">
+          <div class="card-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></div>
+          <div class="card-label">Pendapat orang tentang kamu</div>
+          <svg class="ring" viewBox="0 0 92 92"><circle class="tr" cx="46" cy="46" r="38" /><g transform="rotate(-90 46 46)"><circle id="k-ring5" class="pr" cx="46" cy="46" r="38" stroke-dasharray="238.8" stroke-dashoffset="238.8" /></g><text x="46" y="60" text-anchor="middle">?</text></svg>
+        </div>
+
+        <!-- Label tenaga -->
+        <div id="k-energy"><span>Tenagamu</span><span>kepakai</span><span>di</span><span>sini</span></div>
+        <svg id="k-arrow" class="ic" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // fromTo pertama per elemen menetapkan kondisi awal; berikutnya immediateRender:false
+    const _seen = new Set();
+    function ft(sel, from, to, pos) {
+      const first = !_seen.has(sel);
+      _seen.add(sel);
+      tl.fromTo(sel, from, first ? to : { ...to, immediateRender: false }, pos);
+    }
+
+    // ============ WAKTU (detik, lokal adegan; adegan mulai di 4.0 s video) ============
+    // Ubah angka di sini saat narasi ElevenLabs sudah ada.
+    const T = {
+      when: 0.2, // "Hampir dua ribu tahun lalu"
+      name: 2.3, // "Epictetus"
+      sub: 3.0, // "filsuf yang pernah jadi budak"
+      boxes: 6.1, // "...dua kotak"
+      kiri: 7.4, // "Kiri: ..."
+      kanan: 9.5, // "Kanan: ..."
+      epiOut: 10.9,
+      // kuis: start = kartu masuk, cd = detik setelah start saat hitung mundur 1 s dimulai
+      quiz: [
+        { n: 1, start: 11.5, cd: 2.55, side: "R" },
+        { n: 2, start: 17.5, cd: 1.75, side: "L" },
+        { n: 3, start: 22.0, cd: 1.35, side: "R" },
+        { n: 4, start: 26.0, cd: 2.15, side: "L" },
+        { n: 5, start: 30.5, cd: 1.75, side: "R", heavy: true },
+      ],
+      bubbles: [34.1, 34.7, 35.3, 35.9], // "Dan yang ini paling sering bikin capek"
+      zoom: 37.5, // "Coba lihat."
+      pile: 41.1, // "...numpuk di kotak kanan"
+      dim: 42.9, // "Padahal..."
+      energy: 45.1, // "...kepakai di kotak kiri"
+      out: 47.05,
+    };
+
+    const BOX_DX = 199; // jarak horizontal pusat kartu → pusat kotak
+    const BOX_DY = 272; // jarak vertikal pusat kartu → pusat kotak
+
+    // Kondisi awal (fromTo di bawah juga menetapkan ini saat di-seek)
+    gsap.set(["#k-boxL", "#k-boxR", ".shadow", "#k-pile .pile", ".bub", ".card", "#k-energy span", "#k-arrow", ".chip"], { opacity: 0 });
+
+    // ---------- Setup: Epictetus ----------
+    ft("#k-epi-when", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.when);
+    ft("#k-epi-pillar", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, T.name - 0.2);
+    ft(
+      "#k-epi-name span",
+      { opacity: 0.0, filter: "blur(4px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out", stagger: 0.05 },
+      T.name,
+    );
+    ft("#k-epi-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, T.sub);
+
+    // ---------- Dua kotak naik ----------
+    ft(["#k-boxL", "#k-boxR"], { opacity: 0, y: 140 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out", stagger: 0.12 }, T.boxes);
+    ft(".shadow", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, T.boxes + 0.2);
+
+    function glow(sel, rgb, t) {
+      ft(sel, { boxShadow: `0 0 0 0px rgba(${rgb},0)` }, { boxShadow: `0 0 0 14px rgba(${rgb},0.28)`, duration: 0.18, ease: "power2.out" }, t);
+      ft(sel, { boxShadow: `0 0 0 14px rgba(${rgb},0.28)` }, { boxShadow: `0 0 0 0px rgba(${rgb},0)`, duration: 0.6, ease: "power2.inOut" }, t + 0.9);
+    }
+    glow("#k-boxL-in", "78,122,91", T.kiri);
+    glow("#k-boxR-in", "179,80,46", T.kanan);
+
+    tl.to("#k-epi", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, T.epiOut);
+
+    // ---------- Kuis (komponen QuizCard) ----------
+    T.quiz.forEach((q) => {
+      const card = `#k-card${q.n}`;
+      const ring = `#k-ring${q.n}`;
+      const chip = `#k-chip${q.n}`;
+      const boxIn = q.side === "L" ? "#k-boxL-in" : "#k-boxR-in";
+      const dx = q.side === "L" ? -BOX_DX : BOX_DX;
+      const tc = q.start + q.cd; // hitung mundur
+      const td = tc + 1.0; // jatuh ke kotak
+
+      ft(card, { opacity: 0, y: -240, scale: 1, x: 0, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, q.start);
+      ft(ring, { strokeDashoffset: 238.8 }, { strokeDashoffset: 0, duration: 1.0, ease: "none" }, tc);
+
+      ft(card, { x: 0 }, { x: dx, duration: 0.5, ease: "power1.out" }, td);
+      ft(card, { y: 0 }, { y: BOX_DY, duration: 0.5, ease: "power3.in" }, td);
+      ft(card, { scale: 1 }, { scale: 0.35, duration: 0.5, ease: "power2.in" }, td);
+      ft(card, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "power2.in" }, td + 0.4);
+
+      if (q.heavy) {
+        ft(boxIn, { scaleX: 1, scaleY: 1 }, { scaleX: 1.07, scaleY: 0.88, duration: 0.1, ease: "power2.out" }, td + 0.45);
+        ft(boxIn, { scaleX: 1.07, scaleY: 0.88 }, { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.45)" }, td + 0.55);
+      } else {
+        ft(boxIn, { scale: 1 }, { scale: 1.05, duration: 0.1, ease: "power2.out" }, td + 0.45);
+        ft(boxIn, { scale: 1.05 }, { scale: 1, duration: 0.45, ease: "elastic.out(1, 0.6)" }, td + 0.55);
+      }
+      ft(chip, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, td + 0.45);
+    });
+
+    // ---------- "katanya…" ----------
+    T.bubbles.forEach((t, i) => {
+      const b = `#k-bub${i + 1}`;
+      ft(b, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, t);
+      ft(b, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power2.in" }, t + 1.3);
+    });
+
+    // ---------- Insight ----------
+    ft("#k-stage", { y: 0 }, { y: -16, duration: 0.8, ease: "power2.inOut" }, T.zoom);
+    ft("#k-pile .pile", { opacity: 0, y: -520 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.in", stagger: 0.09 }, T.pile);
+    ft("#k-right", { opacity: 1 }, { opacity: 0.35, duration: 0.5, ease: "power2.inOut" }, T.dim);
+    ft("#k-boxL-in", { boxShadow: "0 0 0 0px rgba(78,122,91,0)" }, { boxShadow: "0 0 0 16px rgba(78,122,91,0.28)", duration: 0.4, ease: "power2.out" }, T.energy);
+    ft("#k-batt", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, T.energy);
+    ft("#k-batt-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, T.energy + 0.2);
+    ft("#k-energy span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.08 }, T.energy);
+    ft("#k-arrow", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, T.energy + 0.3);
+
+    // ---------- Keluar ----------
+    tl.to("#k-all", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, T.out);
+
+    window.__timelines["kotak"] = tl;
+  </script>
+</template>

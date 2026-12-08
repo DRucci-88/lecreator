@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 800;
+      src: url("assets/fonts/pjs-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 600;
+      src: url("assets/fonts/pjs-600.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #2b2b2b;
+    }
+    #e-pillar {
+      position: absolute;
+      left: 464px;
+      top: 380px;
+      width: 80px;
+      height: 96px;
+      color: #7a6a55;
+    }
+    #e-title {
+      position: absolute;
+      left: 120px;
+      top: 500px;
+      width: 768px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 64px;
+      letter-spacing: -0.02em;
+    }
+    #e-src {
+      position: absolute;
+      left: 120px;
+      top: 590px;
+      width: 768px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.35;
+      color: #5c5246;
+    }
+    #e-src i {
+      font-style: italic;
+    }
+    #e-cta {
+      position: absolute;
+      left: 150px;
+      top: 760px;
+      width: 600px;
+      height: 120px;
+      border-radius: 36px;
+      background: #ffffff;
+      box-shadow: 0 14px 32px rgba(60, 40, 20, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 38px;
+    }
+    #e-cta .sub {
+      font-weight: 600;
+      font-size: 28px;
+      color: #7a6a55;
+      margin-top: 4px;
+    }
+    #e-cta .l {
+      color: #4e7a5b;
+    }
+    #e-cta .r {
+      color: #b3502e;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <svg id="e-pillar" viewBox="0 0 80 96">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 10h64M14 18h52" />
+        <path d="M20 22v56M33 22v56M47 22v56M60 22v56" />
+        <path d="M14 82h52M8 90h64" />
+      </g>
+    </svg>
+    <div id="e-title">Dikotomi Kendali</div>
+    <div id="e-src">dari buku <i>Filosofi Teras</i><br />Henry Manampiring</div>
+    <div id="e-cta">
+      <div><span class="l">Kiri</span> atau <span class="r">kanan</span>?</div>
+      <div class="sub">Tulis di komentar</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#e-pillar", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.05);
+    tl.fromTo("#e-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.15);
+    tl.fromTo("#e-src", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.35);
+    tl.fromTo("#e-cta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.6);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

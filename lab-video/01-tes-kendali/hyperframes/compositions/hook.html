@@ -1,0 +1,121 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 800;
+      src: url("assets/fonts/pjs-800.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      font-weight: 600;
+      src: url("assets/fonts/pjs-600.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #2b2b2b;
+    }
+    #hook-stage {
+      position: absolute;
+      left: 120px;
+      top: 360px;
+      width: 768px;
+      height: 760px;
+    }
+    #hook-ring {
+      position: absolute;
+      left: 194px;
+      top: 0;
+      width: 380px;
+      height: 380px;
+    }
+    #hook-ring circle {
+      fill: none;
+      stroke-width: 18;
+    }
+    #hook-ring .track {
+      stroke: #e3d6c3;
+    }
+    #hook-ring .prog {
+      stroke: #b3502e;
+      stroke-linecap: round;
+    }
+    #hook-ten {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 768px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 190px;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    #hook-title {
+      position: absolute;
+      left: 0;
+      top: 410px;
+      width: 768px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 96px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    #hook-q {
+      position: absolute;
+      left: 0;
+      top: 560px;
+      width: 660px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 54px;
+      line-height: 1.2;
+    }
+    #hook-q .w {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+    #hook-q .accent {
+      color: #b3502e;
+      font-weight: 800;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-stage">
+      <svg id="hook-ring" viewBox="0 0 380 380">
+        <circle class="track" cx="190" cy="190" r="170" />
+        <g transform="rotate(-90 190 190)"><circle id="hook-prog" class="prog" cx="190" cy="190" r="170" stroke-dasharray="1068" stroke-dashoffset="1068" /></g>
+      </svg>
+      <div id="hook-ten">10</div>
+      <div id="hook-title">DETIK</div>
+      <div id="hook-q">
+        <span class="w">Ini</span><span class="w">dalam</span><span class="w">kendalimu…</span><br /><span
+          class="w accent"
+          >atau</span
+        ><span class="w accent">bukan?</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Waktu lokal (diatur ulang oleh tools/apply-timing.mjs)
+    const T = { q0: 1.6, gap: 0.38, out: 3.75 };
+    // Frame 0 sudah menampilkan "10 DETIK" (thumbnail + hook)
+    tl.fromTo("#hook-prog", { strokeDashoffset: 1068 }, { strokeDashoffset: 0, duration: T.out - 0.15, ease: "none" }, 0);
+    tl.fromTo("#hook-ten", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+    // "Tes sepuluh detik" ~0–1.4 s, "Ini dalam kendalimu… atau bukan?" ~1.6–3.6 s
+    const words = gsap.utils.toArray("#hook-q .w");
+    words.forEach((w, i) => {
+      const t = T.q0 + i * T.gap;
+      tl.fromTo(w, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out" }, t);
+    });
+    // Keluar: blur swap ke adegan berikutnya
+    tl.to("#hook-stage", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, T.out);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
