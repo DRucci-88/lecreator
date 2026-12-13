@@ -1,0 +1,77 @@
+[
+ {
+  "word": "Henry",
+  "start": 0.25,
+  "end": 0.55
+ },
+ {
+  "word": "Manampiring",
+  "start": 0.55,
+  "end": 1.275
+ },
+ {
+  "word": "brought",
+  "start": 1.275,
+  "end": 1.5
+ },
+ {
+  "word": "Stoicism",
+  "start": 1.5,
+  "end": 2.125
+ },
+ {
+  "word": "to",
+  "start": 2.125,
+  "end": 2.25
+ },
+ {
+  "word": "many",
+  "start": 2.25,
+  "end": 2.55
+ },
+ {
+  "word": "Indonesian",
+  "start": 2.55,
+  "end": 3.175
+ },
+ {
+  "word": "readers",
+  "start": 3.175,
+  "end": 3.575
+ },
+ {
+  "word": "with",
+  "start": 3.575,
+  "end": 3.712
+ },
+ {
+  "word": "his",
+  "start": 3.712,
+  "end": 3.875
+ },
+ {
+  "word": "book",
+  "start": 3.875,
+  "end": 4.35
+ },
+ {
+  "word": ",",
+  "start": 4.35,
+  "end": 4.463
+ },
+ {
+  "word": "Filosofi",
+  "start": 4.463,
+  "end": 5.175
+ },
+ {
+  "word": "Teras",
+  "start": 5.175,
+  "end": 6.15
+ },
+ {
+  "word": ".",
+  "start": 6.15,
+  "end": 6.325
+ }
+]

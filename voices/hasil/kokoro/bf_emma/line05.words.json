@@ -1,0 +1,97 @@
+[
+ {
+  "word": "This",
+  "start": 0.25,
+  "end": 0.438
+ },
+ {
+  "word": "short",
+  "start": 0.438,
+  "end": 0.738
+ },
+ {
+  "word": "is",
+  "start": 0.738,
+  "end": 0.825
+ },
+ {
+  "word": "65",
+  "start": 0.825,
+  "end": 1.475
+ },
+ {
+  "word": "seconds",
+  "start": 1.475,
+  "end": 1.825
+ },
+ {
+  "word": "long",
+  "start": 1.825,
+  "end": 2.4
+ },
+ {
+  "word": ".",
+  "start": 2.4,
+  "end": 2.5
+ },
+ {
+  "word": "Quick",
+  "start": 2.5,
+  "end": 2.75
+ },
+ {
+  "word": "quiz",
+  "start": 2.75,
+  "end": 3.3
+ },
+ {
+  "word": ":",
+  "start": 3.3,
+  "end": 3.375
+ },
+ {
+  "word": "is",
+  "start": 3.375,
+  "end": 3.487
+ },
+ {
+  "word": "your",
+  "start": 3.487,
+  "end": 3.65
+ },
+ {
+  "word": "exam",
+  "start": 3.65,
+  "end": 4.025
+ },
+ {
+  "word": "score",
+  "start": 4.025,
+  "end": 4.362
+ },
+ {
+  "word": "fully",
+  "start": 4.362,
+  "end": 4.612
+ },
+ {
+  "word": "within",
+  "start": 4.612,
+  "end": 4.812
+ },
+ {
+  "word": "your",
+  "start": 4.812,
+  "end": 4.925
+ },
+ {
+  "word": "control",
+  "start": 4.925,
+  "end": 5.925
+ },
+ {
+  "word": "?",
+  "start": 5.925,
+  "end": 6.125
+ }
+]

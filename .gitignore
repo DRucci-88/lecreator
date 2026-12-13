@@ -24,6 +24,8 @@ dist/
 *.webm
 *.mp3
 *.wav
+# exception: generated TTS test audio is committed (see voices/README.md)
+!voices/hasil/**/*.wav
 *.m4a
 *.flac
 

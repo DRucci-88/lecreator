@@ -34,7 +34,7 @@
 2. **No fabrication:** never invent quotes, page numbers, statistics or names. Mark anything uncertain with `[CEK]`. Many OCR numbers and quote attributions in the chapter notes are already flagged.
 3. **Don't overwrite Rucci's files** without asking; write a new version instead (e.g. `naskah-v2.md`).
 4. **Secrets:** API keys only via environment variables typed by Rucci. Never write keys into files, logs or commits.
-5. **Git:** don't commit or push unless asked. Never commit media (mp4/mp3/wav), `node_modules`, model weights, or anything under `sumber/`.
+5. **Git:** don't commit or push unless asked. Never commit media (mp4/mp3/wav), except generated TTS test audio in `voices/hasil/` (Rucci's decision, Dec 2026), `node_modules`, model weights, or anything under `sumber/`.
 6. **Blockers:** if a dependency must be installed or configured (system packages, accounts, GPU drivers, paid services), stop and tell Rucci what is needed and why before doing it.
 7. Sensitive topics (mental health, death, grief): add "bukan pengganti bantuan profesional"; avoid victim-blaming framing (see each `00-peta-buku.md`).
 

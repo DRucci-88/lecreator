@@ -1,0 +1,107 @@
+[
+ {
+  "word": "Epictetus",
+  "start": 0.375,
+  "end": 1.062
+ },
+ {
+  "word": "taught",
+  "start": 1.062,
+  "end": 1.35
+ },
+ {
+  "word": "this",
+  "start": 1.35,
+  "end": 1.575
+ },
+ {
+  "word": "idea",
+  "start": 1.575,
+  "end": 2.163
+ },
+ {
+  "word": "nearly",
+  "start": 2.163,
+  "end": 2.575
+ },
+ {
+  "word": "two",
+  "start": 2.575,
+  "end": 2.862
+ },
+ {
+  "word": "thousand",
+  "start": 2.862,
+  "end": 3.3
+ },
+ {
+  "word": "years",
+  "start": 3.3,
+  "end": 3.625
+ },
+ {
+  "word": "ago",
+  "start": 3.625,
+  "end": 4.275
+ },
+ {
+  "word": ",",
+  "start": 4.275,
+  "end": 4.412
+ },
+ {
+  "word": "and",
+  "start": 4.412,
+  "end": 4.55
+ },
+ {
+  "word": "Marcus",
+  "start": 4.55,
+  "end": 5.0
+ },
+ {
+  "word": "Aurelius",
+  "start": 5.0,
+  "end": 5.825
+ },
+ {
+  "word": "wrote",
+  "start": 5.825,
+  "end": 6.1
+ },
+ {
+  "word": "about",
+  "start": 6.1,
+  "end": 6.425
+ },
+ {
+  "word": "it",
+  "start": 6.425,
+  "end": 6.575
+ },
+ {
+  "word": "in",
+  "start": 6.575,
+  "end": 6.662
+ },
+ {
+  "word": "his",
+  "start": 6.662,
+  "end": 6.838
+ },
+ {
+  "word": "private",
+  "start": 6.838,
+  "end": 7.287
+ },
+ {
+  "word": "journal",
+  "start": 7.287,
+  "end": 8.075
+ },
+ {
+  "word": ".",
+  "start": 8.075,
+  "end": 8.25
+ }
+]

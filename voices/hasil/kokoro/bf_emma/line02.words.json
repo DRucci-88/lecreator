@@ -1,0 +1,132 @@
+[
+ {
+  "word": "Your",
+  "start": 0.275,
+  "end": 0.425
+ },
+ {
+  "word": "opinions",
+  "start": 0.425,
+  "end": 1.025
+ },
+ {
+  "word": ",",
+  "start": 1.025,
+  "end": 1.075
+ },
+ {
+  "word": "your",
+  "start": 1.075,
+  "end": 1.25
+ },
+ {
+  "word": "choices",
+  "start": 1.25,
+  "end": 1.8
+ },
+ {
+  "word": ",",
+  "start": 1.8,
+  "end": 1.85
+ },
+ {
+  "word": "and",
+  "start": 1.85,
+  "end": 1.962
+ },
+ {
+  "word": "your",
+  "start": 1.962,
+  "end": 2.075
+ },
+ {
+  "word": "effort",
+  "start": 2.075,
+  "end": 2.375
+ },
+ {
+  "word": "belong",
+  "start": 2.375,
+  "end": 2.725
+ },
+ {
+  "word": "to",
+  "start": 2.725,
+  "end": 2.85
+ },
+ {
+  "word": "you",
+  "start": 2.85,
+  "end": 3.45
+ },
+ {
+  "word": ".",
+  "start": 3.45,
+  "end": 3.55
+ },
+ {
+  "word": "The",
+  "start": 3.55,
+  "end": 3.675
+ },
+ {
+  "word": "weather",
+  "start": 3.675,
+  "end": 4.0
+ },
+ {
+  "word": ",",
+  "start": 4.0,
+  "end": 4.037
+ },
+ {
+  "word": "the",
+  "start": 4.037,
+  "end": 4.125
+ },
+ {
+  "word": "traffic",
+  "start": 4.125,
+  "end": 4.575
+ },
+ {
+  "word": ",",
+  "start": 4.575,
+  "end": 4.612
+ },
+ {
+  "word": "and",
+  "start": 4.612,
+  "end": 4.725
+ },
+ {
+  "word": "other",
+  "start": 4.725,
+  "end": 4.975
+ },
+ {
+  "word": "people's",
+  "start": 4.975,
+  "end": 5.4
+ },
+ {
+  "word": "moods",
+  "start": 5.4,
+  "end": 5.7
+ },
+ {
+  "word": "do",
+  "start": 5.7,
+  "end": 5.85
+ },
+ {
+  "word": "not",
+  "start": 5.85,
+  "end": 6.625
+ },
+ {
+  "word": ".",
+  "start": 6.625,
+  "end": 6.825
+ }
+]

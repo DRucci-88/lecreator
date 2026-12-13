@@ -1,0 +1,67 @@
+[
+ {
+  "word": "Some",
+  "start": 0.4,
+  "end": 0.625
+ },
+ {
+  "word": "things",
+  "start": 0.625,
+  "end": 0.925
+ },
+ {
+  "word": "are",
+  "start": 0.925,
+  "end": 1.012
+ },
+ {
+  "word": "within",
+  "start": 1.012,
+  "end": 1.212
+ },
+ {
+  "word": "our",
+  "start": 1.212,
+  "end": 1.35
+ },
+ {
+  "word": "control",
+  "start": 1.35,
+  "end": 2.125
+ },
+ {
+  "word": ",",
+  "start": 2.125,
+  "end": 2.225
+ },
+ {
+  "word": "and",
+  "start": 2.225,
+  "end": 2.362
+ },
+ {
+  "word": "some",
+  "start": 2.362,
+  "end": 2.612
+ },
+ {
+  "word": "things",
+  "start": 2.612,
+  "end": 2.888
+ },
+ {
+  "word": "are",
+  "start": 2.888,
+  "end": 2.975
+ },
+ {
+  "word": "not",
+  "start": 2.975,
+  "end": 3.65
+ },
+ {
+  "word": ".",
+  "start": 3.65,
+  "end": 3.825
+ }
+]
