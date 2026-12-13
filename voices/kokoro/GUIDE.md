@@ -103,7 +103,15 @@ uv run kokoro_tts.py ..\naskah-uji\en-01.txt --voice af_heart --speed 0.9
 
 # see the phonemes (sound symbols) Kokoro actually speaks
 uv run kokoro_tts.py ..\naskah-uji\en-01.txt --show-phonemes
+
+# also join all lines into all.wav (0.6 s pause between lines; --join 1.0 for 1 s)
+uv run kokoro_tts.py ..\naskah-uji\en-01.txt --join
 ```
+
+`--join` also writes `all.words.json`: every word's timing shifted to its place in `all.wav`, plus
+which `line` it came from. That's the shape caption tools need. It joins only the lines of the
+current run, so leftover `lineNN.wav` files from an older, longer script aren't included. The
+manual FFmpeg way (concat demuxer) does the same thing for WAVs from any tool.
 
 Voice ids: first letter = accent (`a` American, `b` British), second = gender (`f`/`m`).
 Each voice run gets its own output folder, so you can compare side by side.

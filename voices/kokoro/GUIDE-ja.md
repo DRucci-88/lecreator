@@ -39,7 +39,7 @@ It lives inside `.venv`, so deleting `.venv` deletes it too (re-run this step af
 
 ## Step 3: Run
 ```powershell
-uv run kokoro_tts.py ..\naskah-uji\jp-01.txt --lang j --voice jf_alpha --show-phonemes
+uv run kokoro_tts.py ..\naskah-uji\jp-01.txt --lang j --voice jf_alpha --show-phonemes --join
 ```
 Japanese voices: `jf_alpha` (best graded), `jf_gongitsune`, `jf_tebukuro`, `jf_nezumi`, `jm_kumo`
 (the only male voice; little training data). Output goes to `..\hasil\kokoro\<voice>\`.
