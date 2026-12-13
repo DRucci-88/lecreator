@@ -8,6 +8,7 @@ dependencies = [
     "torch",
     "soundfile",       # writes .wav files
     "pip",             # misaki downloads a small spaCy English model on first run via pip
+    "misaki[ja]",
 ]
 
 [tool.uv]

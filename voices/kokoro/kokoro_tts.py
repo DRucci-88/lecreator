@@ -26,7 +26,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("text_file", help="UTF-8 text file; one line = one audio file; lines starting with # are skipped")
     ap.add_argument("--voice", default="af_heart", help="voice id, e.g. af_heart, af_bella, am_michael, bf_emma, bm_george")
-    ap.add_argument("--lang", default="a", help="a = American English, b = British English")
+    ap.add_argument("--lang", default="a", help="a = American English, b = British English, j = Japanese (needs misaki[ja] + unidic download, see GUIDE-ja.md)")
     ap.add_argument("--speed", type=float, default=1.0, help="1.0 = normal; 0.9 slower, 1.1 faster")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--show-phonemes", action="store_true", help="print the phonemes Kokoro actually speaks")
