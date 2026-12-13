@@ -1,6 +1,6 @@
 # Rencana Seri — Bicara Itu Ada Seninya (Musim 1)
 
-> Draf usulan. Urutan disusun untuk penonton, bukan urutan bab. Naskah dibuat **setelah Anda membaca bab sumbernya** dan mengisi pertanyaan refleksi di `bab/bab-XX-ide.md`. Teks OCR, jadi cek angka dan kutipan ke buku.
+> Draf usulan. Urutan disusun untuk penonton, bukan urutan bab. Naskah dibuat **setelah Anda membaca bab sumbernya** dan mengisi pertanyaan refleksi di `chapters/chapter-XX-ideas.md`. Teks OCR, jadi cek angka dan kutipan ke buku.
 
 ## Nama seri (opsi)
 1. *Ngomong Itu Bisa Dilatih*
@@ -61,5 +61,5 @@ Setiap video pilar memuat minimal **satu demo before vs after**: kalimat atau si
 
 ## Langkah berikutnya
 1. Putuskan soal **suara** untuk seri ini (lihat peta buku).
-2. Baca Bab I, isi pertanyaan refleksi di `bab/bab-01-ide.md`, tulis di `catatan-saya/bab-01.md`.
+2. Baca Bab I, isi pertanyaan refleksi di `chapters/chapter-01-ideas.md`, tulis di `my-notes/chapter-01.md`.
 3. Minta naskah Ep 1, disimpan di `episode/01-kenalan-30-detik/`.

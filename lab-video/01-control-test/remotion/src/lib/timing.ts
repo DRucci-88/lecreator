@@ -96,6 +96,6 @@ export const timing = {
   captionsEnd: endcard.start,
 };
 
-export type KotakT = typeof timing.kotak.T;
+export type BoxT = typeof timing.kotak.T;
 export type HookT = typeof timing.hook.T;
-export type PenutupT = typeof timing.penutup.T;
+export type ClosingT = typeof timing.penutup.T;

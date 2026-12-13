@@ -56,10 +56,10 @@ flowchart LR
 
 | #   | Peran                   | Tugas                                                                    | Dikerjakan oleh                                          | Tools                                                               | Output (file)                         |
 | --- | ----------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------- |
-| 1   | **Pembaca / Riset**     | Membaca buku, menandai ide, menjawab pertanyaan refleksi                 | **Anda**                                                 | Buku/PDF, ✅ Obsidian                                                | `catatan-saya/bab-XX.md`              |
-| 2   | **Analis bab**          | Ringkasan, konsep kunci, bank ide per bab                                | Claude (sub-agent paralel)                               | ✅ Claude (chat + folder)                                            | `bab/bab-XX-ide.md`                   |
-| 3   | **Strategist / Editor** | Memilih ide, urutan seri, brief per episode                              | **Anda** + Claude                                        | ✅ Claude Project                                                    | `01-rencana-seri.md`, `brief.md`      |
-| 4   | **Scriptwriter**        | Draf naskah sesuai struktur kanal                                        | Claude → Anda revisi                                     | ✅ Claude Project                                                    | `naskah.md`                           |
+| 1   | **Pembaca / Riset**     | Membaca buku, menandai ide, menjawab pertanyaan refleksi                 | **Anda**                                                 | Buku/PDF, ✅ Obsidian                                                | `my-notes/chapter-XX.md`              |
+| 2   | **Analis bab**          | Ringkasan, konsep kunci, bank ide per bab                                | Claude (sub-agent paralel)                               | ✅ Claude (chat + folder)                                            | `chapters/chapter-XX-ideas.md`                   |
+| 3   | **Strategist / Editor** | Memilih ide, urutan seri, brief per episode                              | **Anda** + Claude                                        | ✅ Claude Project                                                    | `01-series-plan.md`, `brief.md`      |
+| 4   | **Scriptwriter**        | Draf naskah sesuai struktur kanal                                        | Claude → Anda revisi                                     | ✅ Claude Project                                                    | `script.md`                           |
 | 5   | **Kritikus / QA isi**   | Cek fakta, kutipan, hook, bagian yang membosankan                        | Claude (persona penonton skeptis) + **Anda** cek ke buku | ✅ Claude                                                            | catatan revisi                        |
 | 6   | **Storyboard artist**   | Memecah naskah per adegan: narasi, visual, prompt, durasi                | Claude                                                   | ✅ Claude                                                            | `storyboard.md` → ⏳ `storyboard.json` |
 | 7   | **Voice actor**         | Mengisi narasi per adegan                                                | AI TTS atau suara Anda                                   | 🧪 ElevenLabs · 🧪 Google AI Studio (Gemini TTS) · 🧪 MiniMax Audio | `audio/scene-XX.mp3`                  |
@@ -69,10 +69,10 @@ flowchart LR
 | 11  | **Video editor**        | Menyusun audio + visual + teks + transisi                                | Manual dulu → kode nanti                                 | ✅ CapCut (fase 1) · ⏳ **Remotion** (fase 2)                         | `final/ep-XX.mp4`                     |
 | 12  | **Subtitler**           | Subtitle akurat, terbakar atau file `.srt`                               | Otomatis                                                 | CapCut auto-caption · ⏳ Whisper / ElevenLabs STT                    | `subs/ep-XX.srt`                      |
 | 13  | **Finishing engineer**  | Normalisasi loudness, konversi rasio 16:9 ↔ 9:16, kompres, potong Shorts | Skrip                                                    | ⏳ **FFmpeg**                                                        | `final/*-short-XX.mp4`                |
-| 14  | **Packaging**           | 5 opsi judul, thumbnail, deskripsi, tag                                  | Claude + Anda                                            | ✅ Claude · Canva / image AI                                         | `rilis.md`, `thumb.png`               |
+| 14  | **Packaging**           | 5 opsi judul, thumbnail, deskripsi, tag                                  | Claude + Anda                                            | ✅ Claude · Canva / image AI                                         | `release.md`, `thumb.png`               |
 | 15  | **Repurposer**          | Shorts, carousel, thread dari naskah yang sama                           | Claude + editor                                          | ✅ Claude · CapCut/Remotion · Canva                                  | `turunan/`                            |
 | 16  | **Publisher**           | Upload, isi disclosure AI, jadwal rilis                                  | **Anda**                                                 | YouTube Studio, TikTok, IG, Threads                                 | —                                     |
-| 17  | **Analis**              | Membaca retensi & komentar, masukan untuk episode berikutnya             | Anda + Claude                                            | YouTube Analytics                                                   | `evaluasi.md`                         |
+| 17  | **Analis**              | Membaca retensi & komentar, masukan untuk episode berikutnya             | Anda + Claude                                            | YouTube Analytics                                                   | `evaluation.md`                         |
 
 
 ---
@@ -84,7 +84,7 @@ Tujuannya menemukan "rasa" kanal: gaya visual, suara, ritme. Belum perlu kode.
 
 ```mermaid
 flowchart TD
-    N["naskah.md<br/>(Claude Project)"] --> S["storyboard.md<br/>(tabel)"]
+    N["script.md<br/>(Claude Project)"] --> S["storyboard.md<br/>(tabel)"]
     S --> V["Generate suara per paragraf<br/>ElevenLabs / Gemini TTS"]
     S --> I["Generate gambar per adegan<br/>Imagen / Midjourney"]
     V --> CC["CapCut:<br/>susun, zoom/pan, auto-caption, musik"]
@@ -98,7 +98,7 @@ Di sinilah latar engineer Anda terpakai. Storyboard menjadi **data (JSON)**, lal
 
 ```mermaid
 flowchart TD
-    N["naskah.md"] -->|"Claude"| J["storyboard.json<br/>scene · narasi · prompt · durasi"]
+    N["script.md"] -->|"Claude"| J["storyboard.json<br/>scene · narasi · prompt · durasi"]
 
     J -->|"script TTS<br/>ElevenLabs API"| AU["audio/scene-XX.mp3"]
     J -->|"script image<br/>Gemini/Imagen API"| IM["img/scene-XX.png"]
@@ -133,7 +133,7 @@ flowchart TD
 
 ```json
 {
-  "episode": "01-dikotomi-kendali",
+  "episode": "01-dichotomy-of-control",
   "style_prompt": "[prompt gaya dasar kanal]",
   "voice_id": "[id suara ElevenLabs]",
   "scenes": [
@@ -158,9 +158,9 @@ Format ini menghubungkan semua peran. Claude menulisnya, script TTS dan image me
 ## 5. Struktur folder per episode
 
 ```
-filosofi-teras/episode/01-dikotomi-kendali/
+filosofi-teras/episode/01-dichotomy-of-control/
 ├── brief.md
-├── naskah.md
+├── script.md
 ├── storyboard.md          ← fase 1
 ├── storyboard.json        ← fase 2
 ├── audio/                 ← scene-01.mp3, ...
@@ -168,8 +168,8 @@ filosofi-teras/episode/01-dikotomi-kendali/
 ├── clip/                  ← opsional
 ├── subs/
 ├── final/                 ← video 16:9 + shorts 9:16
-├── rilis.md               ← judul, deskripsi, tag, jadwal
-└── evaluasi.md            ← catatan setelah rilis
+├── release.md               ← judul, deskripsi, tag, jadwal
+└── evaluation.md            ← catatan setelah rilis
 ```
 
 ---
@@ -183,7 +183,7 @@ filosofi-teras/episode/01-dikotomi-kendali/
 ---
 
 ## 7. Status uji tools (Desember 2026)
-- **HyperFrames**: draf Lab 01 sudah dirender (tanpa suara). Lihat `lab-video/01-tes-kendali/`.
+- **HyperFrames**: draf Lab 01 sudah dirender (tanpa suara). Lihat `lab-video/01-control-test/`.
 - **Remotion**: Lab 01 sudah dirender di laptop Windows (`remotion/out/lab01-remotion.mp4`, 65 detik).
 - **Belum**: narasi ElevenLabs, musik/SFX, tabel perbandingan HyperFrames vs Remotion, eksperimen LLM TTS.
 - Perintah dan render dijalankan lewat **Claude Code** di laptop Windows. Claude Project dipakai untuk diskusi konten.

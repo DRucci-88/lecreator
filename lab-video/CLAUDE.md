@@ -2,15 +2,15 @@
 
 Each lab is a folder `NN-slug/` that renders the **same storyboard** with different tools so Rucci can compare them. Labs are experiments, not channel episodes. Record findings in the lab's `README.md` ("Catatan hasil uji" and the comparison table).
 
-## Lab 01 — `01-tes-kendali/`
+## Lab 01 — `01-control-test/`
 Vertical quiz short (1080×1920, 30 fps, ~65 s) from Filosofi Teras ch. 4 (dikotomi kendali): hook → Epictetus → 5 quiz cards drop into "DI TANGANKU" / "BUKAN DI TANGANKU" boxes → insight → closing rules → end card.
 
 | File | Role |
 |---|---|
-| `naskah.md` | Narration (~130 words). `(jeda)` = 1 s silent pause before each quiz answer. |
+| `script.md` | Narration (~130 words). `(jeda)` = 1 s silent pause before each quiz answer. |
 | `storyboard.md` / `storyboard.json` | Scenes s01–s10, visual system, animation notes. `storyboard.json` is the shared contract every tool reads. |
 | `hyperframes/` | HTML + GSAP version (HeyGen HyperFrames). |
-| `remotion/` | React version (Remotion 4.0.549). Rucci may have hand-edited `src/scenes/Kotak.tsx` — read before changing. |
+| `remotion/` | React version (Remotion 4.0.549). Rucci may have hand-edited `src/scenes/Box.tsx` — read before changing. |
 | `render/` | Rendered outputs (gitignored). |
 
 ### Shared timing pipeline (both tools)
@@ -24,13 +24,13 @@ Vertical quiz short (1080×1920, 30 fps, ~65 s) from Filosofi Teras ch. 4 (dikot
 ### Commands (PowerShell)
 ```powershell
 # HyperFrames
-cd lab-video\01-tes-kendali\hyperframes
+cd lab-video\01-control-test\hyperframes
 npm run dev                      # preview/studio
 npm run check                    # lint + runtime + layout + contrast
 npm run render -- --quality looks -o render/lab01.mp4
 
 # Remotion
-cd lab-video\01-tes-kendali\remotion
+cd lab-video\01-control-test\remotion
 npm install; npm run typecheck
 npm run dev                      # Remotion Studio
 npm run render                   # out/lab01-remotion.mp4
@@ -45,7 +45,7 @@ npm run tts                      # ElevenLabs narration (env vars first)
 
 ## Next: LLM TTS experiments (moved to `voices/`)
 Goal: find a natural **Bahasa Indonesia** narration voice. Compare API services (e.g. ElevenLabs, Google Gemini TTS, MiniMax) and local/open models that actually support Indonesian.
-- TTS work lives in `voices/` at the repo root, not in `lab-video/` (layout: `voices/README.md`, model shortlist: `voices/01-riset-model-tts.md`). Use a fixed test script (reuse `01-tes-kendali/naskah.md`).
+- TTS work lives in `voices/` at the repo root, not in `lab-video/` (layout: `voices/README.md`, model shortlist: `voices/01-tts-model-research.md`). Use a fixed test script (reuse `01-control-test/script.md`).
 - Evaluate: naturalness/intonation in Indonesian, handling of pauses, speed control, cost, license (commercial use!), local hardware needs (check GPU/VRAM with `nvidia-smi` first).
 - Output must plug into the existing pipeline: an audio file per scene + word timestamps in `words.json` format. If a model gives no timestamps, use forced alignment (e.g. whisper.cpp / WhisperX) against the known script.
 - Stop and ask before installing Python/CUDA stacks or downloading multi-GB models.

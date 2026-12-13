@@ -5,7 +5,7 @@ Folder eksperimen. **Bukan episode resmi.** Tujuannya mencoba alur pembuatan vid
 ## Isi folder
 | File / folder | Isi |
 |---|---|
-| `naskah.md` | Narasi ±130 kata |
+| `script.md` | Narasi ±130 kata |
 | `storyboard.md` / `storyboard.json` | Storyboard untuk manusia / untuk tools |
 | `hyperframes/` | **Proyek HyperFrames** (HTML + GSAP): 4 adegan + caption |
 | `render/lab01-draft.mp4` | Draf render: 1080×1920, 30 fps, 65 detik, **tanpa suara** |
@@ -22,8 +22,8 @@ Folder eksperimen. **Bukan episode resmi.** Tujuannya mencoba alur pembuatan vid
 index.html                 root: 4 adegan + caption + (nanti) audio narasi
 compositions/
   hook.html                0–4 s   "10 DETIK" + pertanyaan
-  kotak.html               4–51.5 s Epictetus, 5 kartu kuis, insight
-  penutup.html             51.5–62 s pertanyaan kunci + 2 aturan
+  box.html               4–51.5 s Epictetus, 5 kartu kuis, insight
+  closing.html             51.5–62 s pertanyaan kunci + 2 aturan
   endcard.html             62–65 s sumber + ajakan komentar
   captions.html            DIBUAT OTOMATIS dari subs/words.json
 tools/
@@ -33,7 +33,7 @@ tools/
   estimate-words.mjs       waktu kata perkiraan (dipakai draf ini)
 assets/fonts, assets/vendor  font Plus Jakarta Sans + GSAP lokal (render tanpa internet)
 ```
-Kartu kuis memakai satu pola yang dipakai ulang (lihat array `T.quiz` di `kotak.html`). Semua waktu animasi ada di konstanta `const T = {...}` di bagian atas script tiap adegan.
+Kartu kuis memakai satu pola yang dipakai ulang (lihat array `T.quiz` di `box.html`). Semua waktu animasi ada di konstanta `const T = {...}` di bagian atas script tiap adegan.
 
 ## Langkah di Windows
 
@@ -46,7 +46,7 @@ Buka terminal baru setelah instalasi, lalu cek `node -v` dan `ffmpeg -version`.
 
 **2. Lihat dan edit di browser**
 ```powershell
-cd C:\le\lecreator\lab-video\01-tes-kendali\hyperframes
+cd C:\le\lecreator\lab-video\01-control-test\hyperframes
 npm run dev
 ```
 Preview terbuka di browser dan bisa di-scrub per frame.

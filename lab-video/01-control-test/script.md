@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Tujuan** | Video uji coba tools animasi (bukan rilis resmi) |
-| **Sumber ide** | `filosofi-teras/bab/bab-04-ide.md`, ide #7 |
+| **Sumber ide** | `filosofi-teras/chapters/chapter-04-ideas.md`, ide #7 |
 | **Konsep** | Dikotomi kendali (Epictetus), Bab 4 *Filosofi Teras* |
 | **Format** | Short vertikal 9:16 (1080×1920), ±60 detik |
 | **Gaya** | Motion graphic datar + kinetic typography, tanpa foto/wajah orang |

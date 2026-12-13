@@ -1,6 +1,6 @@
 # Peta Buku — Bicara Itu Ada Seninya (Oh Su Hyang, terj. Bhuana Ilmu Populer)
 
-> Disusun dari 5 catatan bab di folder `bab/`. Ini teman baca, bukan pengganti membaca. Teks bersumber dari **OCR hasil scan**, jadi angka, ejaan nama, dan kutipan wajib dicocokkan ke PDF/buku. Semua yang bertanda [CEK] belum boleh masuk naskah sebelum dicek.
+> Disusun dari 5 catatan bab di folder `chapters/`. Ini teman baca, bukan pengganti membaca. Teks bersumber dari **OCR hasil scan**, jadi angka, ejaan nama, dan kutipan wajib dicocokkan ke PDF/buku. Semua yang bertanda [CEK] belum boleh masuk naskah sebelum dicek.
 
 ## Karakter buku ini (beda dengan Filosofi Teras)
 - **Buku keterampilan, bukan filsafat.** Isinya teknik yang bisa *didemonstrasikan*. Format terkuatnya **before vs after**: kalimat atau suara yang sama, versi buruk lalu versi bagus. Sekitar 30 ide di catatan bab sudah ditandai cocok untuk format ini.

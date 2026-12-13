@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import {C, FONT, SAGE_RGB, TERRA_RGB} from '../lib/theme';
 import {E, exitBlur, fadeBlurIn, glow, punch, tw} from '../lib/anim';
-import type {KotakT, Quiz, Side} from '../lib/timing';
+import type {BoxT, Quiz, Side} from '../lib/timing';
 
 type IconT = typeof AlarmClock;
 
@@ -170,10 +170,10 @@ const QuizCard: React.FC<{q: Quiz; t: number}> = ({q, t}) => {
   );
 };
 
-const Box: React.FC<{
+const SideBox: React.FC<{
   side: Side;
   t: number;
-  T: KotakT;
+  T: BoxT;
   fps: number;
   children: React.ReactNode;
 }> = ({side, t, T, fps, children}) => {
@@ -249,7 +249,7 @@ const Box: React.FC<{
   );
 };
 
-export const Kotak: React.FC<{T: KotakT}> = ({T}) => {
+export const Box: React.FC<{T: BoxT}> = ({T}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -376,7 +376,7 @@ export const Kotak: React.FC<{T: KotakT}> = ({T}) => {
         ))}
 
         {/* Kotak kiri */}
-        <Box side="L" t={t} T={T} fps={fps}>
+        <SideBox side="L" t={t} T={T} fps={fps}>
           {chipsFor('L')}
           {/* Baterai tenaga (insight) */}
           <Chip side="L" slot={2} t={t} at={T.energy}>
@@ -393,13 +393,13 @@ export const Kotak: React.FC<{T: KotakT}> = ({T}) => {
               />
             </div>
           </Chip>
-        </Box>
+        </SideBox>
 
         {/* Kotak kanan + tumpukan (meredup saat insight) */}
         <AbsoluteFill style={{opacity: rightDim}}>
-          <Box side="R" t={t} T={T} fps={fps}>
+          <SideBox side="R" t={t} T={T} fps={fps}>
             {chipsFor('R')}
-          </Box>
+          </SideBox>
           {PILE.map(({left, top, Icon}, i) => {
             const at = T.pile + i * 0.09;
             return (

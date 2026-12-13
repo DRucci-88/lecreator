@@ -4,14 +4,14 @@ import './lib/theme'; // memuat font
 import {FPS, timing} from './lib/timing';
 import {Background} from './scenes/Background';
 import {Hook} from './scenes/Hook';
-import {Kotak} from './scenes/Kotak';
-import {Penutup} from './scenes/Penutup';
+import {Box} from './scenes/Box';
+import {Closing} from './scenes/Closing';
 import {EndCard} from './scenes/EndCard';
 import {Captions} from './scenes/Captions';
 
 const fr = (s: number) => Math.round(s * FPS);
 
-export const TesKendali: React.FC = () => {
+export const ControlTest: React.FC = () => {
   const {hook, kotak, penutup, endcard} = timing;
   return (
     <AbsoluteFill>
@@ -19,11 +19,11 @@ export const TesKendali: React.FC = () => {
       <Sequence name="Hook" from={fr(hook.start)} durationInFrames={fr(hook.dur)}>
         <Hook T={hook.T} />
       </Sequence>
-      <Sequence name="Kotak (setup, kuis, insight)" from={fr(kotak.start)} durationInFrames={fr(kotak.dur)}>
-        <Kotak T={kotak.T} />
+      <Sequence name="Box (setup, kuis, insight)" from={fr(kotak.start)} durationInFrames={fr(kotak.dur)}>
+        <Box T={kotak.T} />
       </Sequence>
-      <Sequence name="Penutup" from={fr(penutup.start)} durationInFrames={fr(penutup.dur)}>
-        <Penutup T={penutup.T} />
+      <Sequence name="Closing" from={fr(penutup.start)} durationInFrames={fr(penutup.dur)}>
+        <Closing T={penutup.T} />
       </Sequence>
       <Sequence name="End card" from={fr(endcard.start)} durationInFrames={fr(endcard.dur)}>
         <EndCard />

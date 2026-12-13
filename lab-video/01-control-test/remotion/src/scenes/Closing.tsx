@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from '../lib/theme';
 import {E, exitBlur, fadeBlurIn, tw} from '../lib/anim';
-import type {PenutupT} from '../lib/timing';
+import type {ClosingT} from '../lib/timing';
 
 const BIG: {text: string; accent?: boolean; br?: boolean}[] = [
   {text: 'Ini'},
@@ -45,7 +45,7 @@ const Rule: React.FC<{top: number; bg: string; tag: string; text: string; t: num
   </div>
 );
 
-export const Penutup: React.FC<{T: PenutupT}> = ({T}) => {
+export const Closing: React.FC<{T: ClosingT}> = ({T}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;

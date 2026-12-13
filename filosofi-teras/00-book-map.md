@@ -1,6 +1,6 @@
 # Peta Buku — Filosofi Teras (Henry Manampiring, 2019)
 
-> Disusun dari 12 catatan bab di folder `bab/`. Ini teman baca, bukan pengganti membaca. Semua yang bertanda [CEK] wajib dicocokkan ke buku sebelum dipakai di naskah.
+> Disusun dari 12 catatan bab di folder `chapters/`. Ini teman baca, bukan pengganti membaca. Semua yang bertanda [CEK] wajib dicocokkan ke buku sebelum dipakai di naskah.
 
 ## Alur besar buku dalam satu napas
 Buku ini bergerak dari **masalah → fondasi → alat → penerapan → makna hidup**:

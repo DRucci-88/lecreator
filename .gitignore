@@ -4,7 +4,7 @@
 # ============================================================
 
 # --- Teks / file buku (berhak cipta — simpan lokal saja) ---
-**/sumber/
+**/source/
 *.pdf
 *.epub
 
@@ -25,7 +25,7 @@ dist/
 *.mp3
 *.wav
 # exception: generated TTS test audio is committed (see voices/README.md)
-!voices/hasil/**/*.wav
+!voices/results/**/*.wav
 *.m4a
 *.flac
 

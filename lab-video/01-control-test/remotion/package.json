@@ -5,8 +5,8 @@
   "description": "Lab 01 Tes Kendali — versi Remotion (pembanding HyperFrames)",
   "scripts": {
     "dev": "remotion studio",
-    "render": "remotion render TesKendali out/lab01-remotion.mp4",
-    "still": "remotion still TesKendali out/still.png --frame=1500",
+    "render": "remotion render ControlTest out/lab01-remotion.mp4",
+    "still": "remotion still ControlTest out/still.png --frame=1500",
     "typecheck": "tsc --noEmit",
     "tts": "node tools/tts-elevenlabs.mjs"
   },

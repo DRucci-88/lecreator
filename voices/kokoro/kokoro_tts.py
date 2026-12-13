@@ -1,10 +1,10 @@
 """Kokoro-82M test: read lines from a text file, write one WAV (+ word timings) per line.
 
 Usage (from voices/kokoro):
-    uv run kokoro_tts.py ../naskah-uji/en-01.txt
-    uv run kokoro_tts.py ../naskah-uji/en-01.txt --voice am_michael --speed 0.95
-    uv run kokoro_tts.py ../naskah-uji/en-01.txt --join        # also write all.wav (0.6 s pause between lines)
-    uv run kokoro_tts.py ../naskah-uji/en-01.txt --join 1.0    # same, 1.0 s pause
+    uv run kokoro_tts.py ../test-scripts/en-01.txt
+    uv run kokoro_tts.py ../test-scripts/en-01.txt --voice am_michael --speed 0.95
+    uv run kokoro_tts.py ../test-scripts/en-01.txt --join        # also write all.wav (0.6 s pause between lines)
+    uv run kokoro_tts.py ../test-scripts/en-01.txt --join 1.0    # same, 1.0 s pause
 """
 import argparse
 import json
@@ -38,7 +38,7 @@ def main() -> None:
                          "of silence between lines (default 0.6)")
     args = ap.parse_args()
     
-    out_dir = VOICES_DIR / "hasil" / "kokoro" / args.voice
+    out_dir = VOICES_DIR / "results" / "kokoro" / args.voice
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"torch {torch.__version__} | device={args.device} | voice={args.voice} | HF_HOME={os.environ['HF_HOME']}")

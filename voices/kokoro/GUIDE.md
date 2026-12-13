@@ -52,7 +52,7 @@ uv sync
 ## Step 3: First run
 
 ```powershell
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt
+uv run kokoro_tts.py ..\test-scripts\en-01.txt
 ```
 
 **What happens on the first run:**
@@ -60,7 +60,7 @@ uv run kokoro_tts.py ..\naskah-uji\en-01.txt
 - Kokoro downloads the model (`kokoro-v1_0.pth`, ~330 MB) and the `af_heart` voice file
   from Hugging Face into `voices\models\` (gitignored).
 - misaki (Kokoro's text-to-phoneme library) downloads a small spaCy English model.
-- Then it generates one WAV per line into `voices\hasil\kokoro\af_heart\`.
+- Then it generates one WAV per line into `voices\results\kokoro\af_heart\`.
 
 **Reading the output:**
 ```
@@ -80,7 +80,7 @@ Warnings about `torch` / `nn` modules during loading are normal and harmless.
 
 ## Step 4: Listen and judge
 
-Open `C:\le\lecreator\voices\hasil\kokoro\af_heart\` and play the files. For each line, note:
+Open `C:\le\lecreator\voices\results\kokoro\af_heart\` and play the files. For each line, note:
 - Pronunciation (line 3: Epictetus, Marcus Aurelius; line 4: Manampiring, Filosofi Teras)
 - Numbers (line 5: "65 seconds")
 - Intonation: does the question in line 5 rise? Does "Hmm..." in line 6 sound natural?
@@ -92,20 +92,20 @@ Open `C:\le\lecreator\voices\hasil\kokoro\af_heart\` and play the files. For eac
 
 ```powershell
 # other voices (each downloads a tiny ~0.5 MB voice file the first time)
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --voice af_bella
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --voice am_michael
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --voice af_bella
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --voice am_michael
 
 # British English: use a b* voice AND --lang b
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --voice bf_emma --lang b
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --voice bf_emma --lang b
 
 # slower narration
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --voice af_heart --speed 0.9
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --voice af_heart --speed 0.9
 
 # see the phonemes (sound symbols) Kokoro actually speaks
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --show-phonemes
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --show-phonemes
 
 # also join all lines into all.wav (0.6 s pause between lines; --join 1.0 for 1 s)
-uv run kokoro_tts.py ..\naskah-uji\en-01.txt --join
+uv run kokoro_tts.py ..\test-scripts\en-01.txt --join
 ```
 
 `--join` also writes `all.words.json`: every word's timing shifted to its place in `all.wav`, plus
@@ -116,7 +116,7 @@ manual FFmpeg way (concat demuxer) does the same thing for WAVs from any tool.
 Voice ids: first letter = accent (`a` American, `b` British), second = gender (`f`/`m`).
 Each voice run gets its own output folder, so you can compare side by side.
 
-**Exercise:** edit `naskah-uji\en-01.txt` (or make `en-02.txt`) with your own sentences.
+**Exercise:** edit `test-scripts\en-01.txt` (or make `en-02.txt`) with your own sentences.
 If a word is mispronounced, try respelling it (e.g. "Epik-TEE-tus") and see what changes.
 
 ---

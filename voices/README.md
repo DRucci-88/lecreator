@@ -8,13 +8,13 @@ for narrating lecreator videos. Indonesian first, English second. Two separate m
 | Path | What goes there | In git? |
 |---|---|---|
 | `README.md` | This file: layout and rules | yes |
-| `00-dasar-pengetahuan.md` | Background knowledge: LLM/TTS basics, VRAM math, quantization, GGUF/ONNX/MLX, licenses, pitfalls | yes |
+| `00-background-knowledge.md` | Background knowledge: LLM/TTS basics, VRAM math, quantization, GGUF/ONNX/MLX, licenses, pitfalls | yes |
 | `espeak-ng-build-guide.md` | Building eSpeak NG from source on Windows (learning exercise) | yes |
-| `01-riset-model-tts.md` | Model research: shortlist, licenses, what was ruled out | yes |
-| `naskah-uji/` | Fixed test lines (same text for every model, so the comparison is fair) | yes |
-| `referensi/` | Reference voice clips for cloning (~10 s + exact transcript `.txt`) | audio **no**, transcripts yes |
-| `hasil/<model>/<voice>/` | Generated audio + word timings from each model | yes (exception to the no-audio rule) |
-| `evaluasi.md` | Listening scores and notes per model | yes |
+| `01-tts-model-research.md` | Model research: shortlist, licenses, what was ruled out | yes |
+| `test-scripts/` | Fixed test lines (same text for every model, so the comparison is fair) | yes |
+| `references/` | Reference voice clips for cloning (~10 s + exact transcript `.txt`) | audio **no**, transcripts yes |
+| `results/<model>/<voice>/` | Generated audio + word timings from each model | yes (exception to the no-audio rule) |
+| `evaluation.md` | Listening scores and notes per model | yes |
 | `<model>/` (e.g. `kokoro/`) | One folder per model: `pyproject.toml`, `uv.lock`, run script, `GUIDE.md` | yes |
 | `models/` | Downloaded model weights (set `HF_HOME` here) | **no** |
 | `<model>/.venv/` | That model's own Python environment (one per model, avoids version conflicts) | **no** |
@@ -23,7 +23,7 @@ Folders are created when first needed.
 
 ## Rules
 - **Nothing heavy in git.** The repo is public. Model weights, `.venv/`, and audio
-  (`.wav`, `.mp3`, ...) are ignored by the root `.gitignore`. **Exception:** WAVs in `hasil/` are
+  (`.wav`, `.mp3`, ...) are ignored by the root `.gitignore`. **Exception:** WAVs in `results/` are
   committed (Rucci's decision, Dec 2026), so listening comparisons live with the repo. They are
   public and stay in git history forever; keep runs short and don't commit cloned voices of
   other people.

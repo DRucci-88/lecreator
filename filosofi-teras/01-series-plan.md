@@ -58,5 +58,5 @@ Format seperti ini paling sulit ditiru kanal AI lain, karena isinya pengalaman A
 - Satu musim (10 pilar) ≈ 3–5 bulan. Urutan membaca Anda bisa mengikuti urutan episode di atas.
 
 ## Langkah berikutnya
-1. Baca Bab 4 (kalau belum), lalu isi *Pertanyaan refleksi* di `bab/bab-04-ide.md`. Tulis jawabannya di `catatan-saya/bab-04.md` (Obsidian).
-2. Minta naskah Ep 1 dari catatan bab 4 + catatan Anda → simpan di `episode/01-dikotomi-kendali/`.
+1. Baca Bab 4 (kalau belum), lalu isi *Pertanyaan refleksi* di `chapters/chapter-04-ideas.md`. Tulis jawabannya di `my-notes/chapter-04.md` (Obsidian).
+2. Minta naskah Ep 1 dari catatan bab 4 + catatan Anda → simpan di `episode/01-dichotomy-of-control/`.

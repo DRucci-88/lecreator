@@ -1,7 +1,7 @@
 // Menyesuaikan waktu animasi dengan narasi asli.
 // Membaca subs/timing.json + subs/words.json (hasil tools/tts-elevenlabs.mjs), lalu menulis ulang:
 //   - index.html: mulai/durasi tiap adegan, durasi video, dan mengaktifkan <audio id="narasi">
-//   - konstanta `const T = {...}` di compositions/hook.html, kotak.html, penutup.html
+//   - konstanta `const T = {...}` di compositions/hook.html, box.html, closing.html
 // Pakai: node tools/apply-timing.mjs   (lalu: node tools/build-captions.mjs)
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -38,8 +38,8 @@ function host(id, start, dur) {
 }
 idx = idx.replace(/(data-composition-id="main"[\s\S]*?data-duration=")[^"]*(")/, `$1${r(total)}$2`);
 host("hook", hook.start, hook.dur);
-host("kotak", kotak.start, kotak.dur);
-host("penutup", penutup.start, penutup.dur);
+host("box", kotak.start, kotak.dur);
+host("closing", penutup.start, penutup.dur);
 host("endcard", endcard.start, endcard.dur);
 host("captions", 0, endcard.start);
 // Aktifkan narasi
@@ -74,7 +74,7 @@ const quiz = [
 });
 const dan = word("s07", "Dan");
 setT(
-  "kotak.html",
+  "box.html",
   `const T = {
       when: 0.2,
       name: ${K(word("s02", "Epictetus,"))},
@@ -98,7 +98,7 @@ ${quiz.join("\n")}
 // penutup (lokal = waktu video - mulai penutup)
 const P = (t) => r(t - penutup.start);
 setT(
-  "penutup.html",
+  "closing.html",
   `const T = { a: 0.1, b: ${P(word("s09", "tanya"))}, big: ${P(word("s09", "ini"))}, r1: ${P(word("s09", "Kalau", 0))}, r2: ${P(word("s09", "Kalau", 1))}, out: ${r(penutup.dur - 0.35)} };`,
 );
 

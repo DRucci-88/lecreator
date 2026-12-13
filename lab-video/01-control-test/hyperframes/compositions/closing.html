@@ -80,7 +80,7 @@
       background: #4e7a5b;
     }
   </style>
-  <div id="root" data-composition-id="penutup" data-width="1080" data-height="1920">
+  <div id="root" data-composition-id="closing" data-width="1080" data-height="1920">
     <div id="p-all">
       <div id="p-a" class="p-small">Jadi, tiap kali cemas,</div>
       <div id="p-b" class="p-small">tanya satu hal:</div>
@@ -107,6 +107,6 @@
     tl.fromTo("#p-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, T.r1);
     tl.fromTo("#p-r2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, T.r2);
     tl.to("#p-all", { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power3.in" }, T.out);
-    window.__timelines["penutup"] = tl;
+    window.__timelines["closing"] = tl;
   </script>
 </template>

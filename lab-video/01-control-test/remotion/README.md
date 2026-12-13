@@ -4,7 +4,7 @@ Pembanding untuk versi HyperFrames (`../hyperframes`). Isi, layout, dan warna sa
 
 ## Jalankan di Windows (PowerShell)
 ```powershell
-cd C:\le\lecreator\lab-video\01-tes-kendali\remotion
+cd C:\le\lecreator\lab-video\01-control-test\remotion
 node -v                 # butuh Node 18+; kalau belum ada: choco install nodejs-lts (PowerShell sebagai Administrator)
 npm install             # sekali saja, ±1–2 menit
 npm run typecheck       # cek TypeScript; harus tanpa error
@@ -27,17 +27,17 @@ npm run render
 ## Struktur
 ```
 src/
-  index.ts, Root.tsx        daftar komposisi "TesKendali"
-  TesKendali.tsx            susunan adegan (Sequence) + caption + audio
+  index.ts, Root.tsx        daftar komposisi "ControlTest"
+  ControlTest.tsx            susunan adegan (Sequence) + caption + audio
   lib/timing.ts             semua waktu animasi, diturunkan dari data/timing.json + data/words.json
   lib/anim.ts               helper tw() / spring / blur (padanan ease GSAP)
   lib/theme.ts              warna + font lokal
-  scenes/                   Background, Hook, Kotak (kuis), Penutup, EndCard, Captions
+  scenes/                   Background, Hook, Box (kuis), Closing, EndCard, Captions
   data/                     timing.json, words.json (default = perkiraan)
 public/fonts                Plus Jakarta Sans
 tools/tts-elevenlabs.mjs    narasi per adegan + waktu kata
 ```
-Isi 5 kartu kuis ada di objek `QUIZ` di `src/scenes/Kotak.tsx`. Ubah teks atau ikon di sana.
+Isi 5 kartu kuis ada di objek `QUIZ` di `src/scenes/Box.tsx`. Ubah teks atau ikon di sana.
 
 ## Catatan perbandingan (isi setelah mencoba)
 | Aspek | HyperFrames | Remotion |

@@ -39,10 +39,10 @@ It lives inside `.venv`, so deleting `.venv` deletes it too (re-run this step af
 
 ## Step 3: Run
 ```powershell
-uv run kokoro_tts.py ..\naskah-uji\jp-01.txt --lang j --voice jf_alpha --show-phonemes --join
+uv run kokoro_tts.py ..\test-scripts\jp-01.txt --lang j --voice jf_alpha --show-phonemes --join
 ```
 Japanese voices: `jf_alpha` (best graded), `jf_gongitsune`, `jf_tebukuro`, `jf_nezumi`, `jm_kumo`
-(the only male voice; little training data). Output goes to `..\hasil\kokoro\<voice>\`.
+(the only male voice; little training data). Output goes to `..\results\kokoro\<voice>\`.
 
 `--show-phonemes` prints what the G2P produced. If a kanji is read wrongly, you'll see it there
 before you even listen.

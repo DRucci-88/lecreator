@@ -30,7 +30,7 @@ Panjang naskah pilar: ±900–1.400 kata (6–10 menit narasi). Tulis untuk dide
 ## Format output standar
 Gunakan format ini kecuali Rucci meminta lain.
 
-**Catatan ide per bab** (`bab-XX-ide.md`):
+**Catatan ide per bab** (`chapter-XX-ideas.md`):
 - Ringkasan bab (kata-kata sendiri)
 - Daftar ide video: judul kerja | satu kalimat inti | contoh lokal | potensi (pilar / short / carousel)
 
@@ -54,28 +54,28 @@ Semua prompt gambar harus diawali prompt gaya dasar ini supaya konsisten. Visual
 - Kalau permintaan ambigu, tanyakan satu pertanyaan saja, lalu lanjut.
 - Setelah membuat draf, berikan **kritik singkat** dari sudut pandang penonton yang skeptis: di mana mereka akan bosan atau scroll, dan apa yang perlu diperkuat.
 - Jangan memuji berlebihan. Kalau idenya lemah, katakan dan beri alternatif.
-- Penamaan file: `NN-judul-singkat` (contoh: `03-dikotomi-kendali`).
+- Penamaan file dan folder: **bahasa Inggris**, huruf kecil, pakai tanda hubung: `NN-short-title` (contoh: `03-dichotomy-of-control`). Isi file tetap bahasa Indonesia. Pengecualian: folder buku memakai judul bukunya (`filosofi-teras/`).
 
 ## Peta file referensi
 File ini adalah pintu masuk. File lain di bawah ini dibaca **sesuai kebutuhan tahap yang sedang dikerjakan**, tidak semuanya setiap kali. Semua path relatif terhadap `C:\le\lecreator\`.
 
 | File / folder | Isi | Baca saat |
 |---|---|---|
-| `02-workflow-produksi.md` | Peran, tahap, tools, struktur folder episode, format `storyboard.json` | Storyboard, aset, editing, rilis, atau saat bertanya "siapa mengerjakan apa" |
-| `<buku>/00-peta-buku.md` | Alur buku, konsep benang merah, bagian sensitif, daftar [CEK] | Memilih ide, menulis naskah |
-| `<buku>/01-rencana-seri.md` | Urutan episode musim berjalan + bank ide Shorts | Memilih episode berikutnya, paket rilis |
-| `<buku>/bab/bab-XX-ide.md` | Catatan AI per bab (teman baca, bukan sumber kutipan) | Brief dan naskah episode dari bab itu |
-| `<buku>/catatan-saya/` | Catatan baca dan jawaban refleksi Rucci (**prioritas tertinggi** untuk contoh dan opini) | Selalu, sebelum menulis naskah |
-| `<buku>/episode/NN-judul/` | Semua file satu episode (brief, naskah, storyboard, rilis, evaluasi) | Mengerjakan episode tersebut |
+| `02-production-workflow.md` | Peran, tahap, tools, struktur folder episode, format `storyboard.json` | Storyboard, aset, editing, rilis, atau saat bertanya "siapa mengerjakan apa" |
+| `<buku>/00-book-map.md` | Alur buku, konsep benang merah, bagian sensitif, daftar [CEK] | Memilih ide, menulis naskah |
+| `<buku>/01-series-plan.md` | Urutan episode musim berjalan + bank ide Shorts | Memilih episode berikutnya, paket rilis |
+| `<buku>/chapters/chapter-XX-ideas.md` | Catatan AI per bab (teman baca, bukan sumber kutipan) | Brief dan naskah episode dari bab itu |
+| `<buku>/my-notes/` | Catatan baca dan jawaban refleksi Rucci (**prioritas tertinggi** untuk contoh dan opini) | Selalu, sebelum menulis naskah |
+| `<buku>/episode/NN-judul/` | Semua file satu episode (brief, script, storyboard, release, evaluation) | Mengerjakan episode tersebut |
 | `D:\lebooks\` | File buku (PDF) | Mengecek kutipan, angka, atau nama yang bertanda [CEK] |
 | `lab-video/` | Eksperimen tools video (HyperFrames vs Remotion, TTS). Bukan episode resmi | Hanya kalau diminta membahas tools/render |
 | `CLAUDE.md` | Ringkasan proyek dalam bahasa Inggris untuk Claude Code | Tidak perlu dibaca di Claude Project |
 
 Buku aktif saat ini: `filosofi-teras/` dan `bicara-itu-ada-seninya/`.
 
-Untuk buku hasil scan (PDF tanpa teks), teks hasil OCR ada di `<buku>/sumber/teks-ocr.txt`. Pakai untuk mencari bagian buku, tetapi angka dan ejaan dari OCR tetap harus dicocokkan ke PDF. Folder `sumber/` hanya ada di laptop Rucci (tidak ikut ke GitHub).
+Untuk buku hasil scan (PDF tanpa teks), teks hasil OCR ada di `<buku>/source/ocr-text.txt`. Pakai untuk mencari bagian buku, tetapi angka dan ejaan dari OCR tetap harus dicocokkan ke PDF. Folder `source/` hanya ada di laptop Rucci (tidak ikut ke GitHub).
 
 Aturan:
 - **Abaikan `lecreator-notes.md`**: itu coretan pribadi Rucci, bukan acuan atau referensi untuk pekerjaan apa pun. Jangan dibaca kecuali Rucci memintanya secara langsung.
 - Kalau file referensi bertentangan dengan instruksi ini, ikuti instruksi ini dan beri tahu Rucci ada yang tidak sinkron.
-- Simpan hasil kerja ke folder episode sesuai struktur di `02-workflow-produksi.md`. Jangan menimpa file yang sudah ada tanpa izin Rucci; buat versi baru (misalnya `naskah-v2.md`).
+- Simpan hasil kerja ke folder episode sesuai struktur di `02-production-workflow.md`. Jangan menimpa file yang sudah ada tanpa izin Rucci; buat versi baru (misalnya `script-v2.md`).
