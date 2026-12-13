@@ -9,6 +9,7 @@ for narrating lecreator videos. Indonesian first, English second. Two separate m
 |---|---|---|
 | `README.md` | This file: layout and rules | yes |
 | `00-dasar-pengetahuan.md` | Background knowledge: LLM/TTS basics, VRAM math, quantization, GGUF/ONNX/MLX, licenses, pitfalls | yes |
+| `espeak-ng-build-guide.md` | Building eSpeak NG from source on Windows (learning exercise) | yes |
 | `01-riset-model-tts.md` | Model research: shortlist, licenses, what was ruled out | yes |
 | `naskah-uji/` | Fixed test lines (same text for every model, so the comparison is fair) | yes |
 | `referensi/` | Reference voice clips for cloning (~10 s + exact transcript `.txt`) | audio **no**, transcripts yes |

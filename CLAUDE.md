@@ -10,7 +10,7 @@
 - **Primary machine: Windows laptop.** Shell: PowerShell (Git Bash if Git for Windows is installed). Run everything locally — do not suggest cloud servers.
 - Repo root: `C:\le\lecreator` (also an **Obsidian vault**). Remote: `github.com/DRucci-88/lecreator` — **PUBLIC**.
 - Book files (PDF, local only, never commit): `D:\lebooks\`
-- Installed: FFmpeg (Chocolatey), Node.js (Remotion renders fine). Not yet verified: Python, GPU/CUDA — check before any local TTS/ML work.
+- Installed: FFmpeg (Chocolatey), Node.js (Remotion renders fine). Python 3.13 + `uv` (use a separate Python 3.11 env for TTS). GPU: RTX 3050 Laptop, 6 GB VRAM. Disk: use C:, D: is almost full.
 - Secondary machine: Ubuntu 24.04 LTS laptop (useful for Linux/macOS-only tools).
 
 ## Repo map
@@ -25,7 +25,8 @@
 | `<book>/catatan-saya/` | Rucci's own reading notes and reflection answers. **Highest priority** for examples and opinions. |
 | `<book>/episode/NN-slug/` | Per-episode files (brief, naskah, storyboard, rilis, evaluasi). |
 | `<book>/sumber/teks-ocr.txt` | OCR text of scanned books. Local only (gitignored). Search aid; verify numbers/spelling against the PDF. |
-| `lab-video/` | Video-tool experiments (HyperFrames vs Remotion, TTS). See `lab-video/CLAUDE.md`. |
+| `lab-video/` | Video-tool experiments (HyperFrames vs Remotion). See `lab-video/CLAUDE.md`. |
+| `voices/` | Local TTS workspace: model research, test lines, reference voices, results. See `voices/README.md`. |
 | `lecreator-notes.md` | Rucci's personal scratchpad. **Do not read or use** unless he asks explicitly. |
 
 ## Hard rules
@@ -46,4 +47,4 @@ Visual style so far: flat motion graphics, cream `#F4EBDD`, sage `#4E7A5B`, terr
 ## Current status (Dec 2026)
 - Both books analyzed. No episode produced yet; first planned pillar episodes: Filosofi Teras Ep 1 "Dikotomi Kendali", Bicara Itu Ada Seninya Ep 1 "Kenalan 30 Detik".
 - Lab 01 "Tes Kendali" (60–65 s vertical quiz short): HyperFrames draft rendered (silent); Remotion version rendered on Windows (`remotion/out/lab01-remotion.mp4`, 65 s). Comparison table not filled yet; ElevenLabs narration not run yet.
-- **Next:** finish the Lab 01 comparison, then **LLM TTS experiments** (Indonesian voices, local vs API) — see `lab-video/CLAUDE.md`.
+- **Next:** finish the Lab 01 comparison, then **local TTS experiments** (Indonesian voices) in `voices/` — see `voices/README.md` and `voices/01-riset-model-tts.md`.

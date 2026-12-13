@@ -1,0 +1,22 @@
+[project]
+name = "voices-kokoro"
+version = "0.1.0"
+description = "Kokoro-82M local TTS test for lecreator"
+requires-python = ">=3.11,<3.13"   # kokoro 0.9.4 supports Python 3.10-3.12 only
+dependencies = [
+    "kokoro==0.9.4",   # the TTS library (pulls in torch, transformers, misaki)
+    "torch",
+    "soundfile",       # writes .wav files
+    "pip",             # misaki downloads a small spaCy English model on first run via pip
+]
+
+[tool.uv]
+package = false        # this folder is a set of scripts, not an installable package
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true    # only packages mapped below come from this index
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]

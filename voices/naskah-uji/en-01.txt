@@ -1,0 +1,16 @@
+# English test lines for TTS models. One line = one audio file. Lines starting with # are skipped.
+# Written for testing only (not channel content). Each line tests something specific.
+# 1. plain statement
+Some things are within our control, and some things are not.
+# 2. long sentence with lists and commas
+Your opinions, your choices, and your effort belong to you. The weather, the traffic, and other people's moods do not.
+# 3. historical names
+Epictetus taught this idea nearly two thousand years ago, and Marcus Aurelius wrote about it in his private journal.
+# 4. Indonesian name and book title inside English
+Henry Manampiring brought Stoicism to many Indonesian readers with his book, Filosofi Teras.
+# 5. numbers and a question (intonation should rise)
+This short is 65 seconds long. Quick quiz: is your exam score fully within your control?
+# 6. hesitation and contrast
+Hmm... not quite. Your preparation is yours. The final number? Not entirely.
+# 7. Indonesian sentence: Kokoro has NO Indonesian, so this is expected to sound wrong
+Dikotomi kendali adalah ide sederhana: fokus pada hal yang bisa kita kendalikan.

@@ -1,0 +1,15 @@
+# English test lines for TTS models. One line = one audio file. Lines starting with # are skipped.
+# Written for testing only (not channel content). Each line tests something specific.
+# 1. plain statement
+コントロールできることもあれば、できないこともあるよ。
+# 2. long sentence with lists and commas
+あなたの意見も選択も努力もあなたのものです。天気や渋滞、他人の気分はそうではありません。
+# 3. historical names
+エピクテトスはこの考えをほぼ二千年前に教えていて、マルクス・アウレリウスはそれについて自分の日記に書いていた。
+# 4. Indonesian name and book title inside English
+ヘンリー・マナンピリンは、自分の本『Filosofi Teras』で多くのインドネシアの読者にストイシズムを紹介した。
+# 5. numbers and a question (intonation should rise)
+このショートは65秒です。クイッククイズ：あなたの試験の点数は完全に自分のコントロール下にありますか？
+# 6. hesitation and contrast
+うーん…ちょっと違うね。準備は君次第だけど、最終的な数字は完全には君のものじゃない。
+
