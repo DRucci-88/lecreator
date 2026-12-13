@@ -43,9 +43,9 @@ npm run tts                      # ElevenLabs narration (env vars first)
 - Remotion downloads Chrome Headless Shell on first render. License: free for individuals/teams ≤3.
 - No music/SFX yet. Draft renders are silent.
 
-## Next: LLM TTS experiments (planned)
+## Next: LLM TTS experiments (moved to `voices/`)
 Goal: find a natural **Bahasa Indonesia** narration voice. Compare API services (e.g. ElevenLabs, Google Gemini TTS, MiniMax) and local/open models that actually support Indonesian.
-- Create a new lab folder (e.g. `02-tts/`) with a fixed test script (reuse `01-tes-kendali/naskah.md`).
+- TTS work lives in `voices/` at the repo root, not in `lab-video/` (layout: `voices/README.md`, model shortlist: `voices/01-riset-model-tts.md`). Use a fixed test script (reuse `01-tes-kendali/naskah.md`).
 - Evaluate: naturalness/intonation in Indonesian, handling of pauses, speed control, cost, license (commercial use!), local hardware needs (check GPU/VRAM with `nvidia-smi` first).
 - Output must plug into the existing pipeline: an audio file per scene + word timestamps in `words.json` format. If a model gives no timestamps, use forced alignment (e.g. whisper.cpp / WhisperX) against the known script.
 - Stop and ask before installing Python/CUDA stacks or downloading multi-GB models.
