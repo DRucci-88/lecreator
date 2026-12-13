@@ -1,0 +1,35 @@
+# voices — local TTS (text-to-speech) workspace
+
+Goal: replace ElevenLabs / Google AI Studio with **local** TTS models that run on this laptop,
+for narrating lecreator videos. Indonesian first, English second. Two separate models is fine.
+
+## Folder layout
+
+| Path | What goes there | In git? |
+|---|---|---|
+| `README.md` | This file: layout and rules | yes |
+| `00-dasar-pengetahuan.md` | Background knowledge: LLM/TTS basics, VRAM math, quantization, GGUF/ONNX/MLX, licenses, pitfalls | yes |
+| `01-riset-model-tts.md` | Model research: shortlist, licenses, what was ruled out | yes |
+| `naskah-uji/` | Fixed test lines (same text for every model, so the comparison is fair) | yes |
+| `referensi/` | Reference voice clips for cloning (~10 s + exact transcript `.txt`) | audio **no**, transcripts yes |
+| `hasil/<model>/` | Generated audio from each model | audio **no** |
+| `evaluasi.md` | Listening scores and notes per model | yes |
+| `<model>/` (e.g. `kokoro/`) | One folder per model: `pyproject.toml`, `uv.lock`, run script, `GUIDE.md` | yes |
+| `models/` | Downloaded model weights (set `HF_HOME` here) | **no** |
+| `<model>/.venv/` | That model's own Python environment (one per model, avoids version conflicts) | **no** |
+
+Folders are created when first needed.
+
+## Rules
+- **Nothing heavy in git.** The repo is public. Model weights, `.venv/`, and all audio
+  (`.wav`, `.mp3`, ...) are already ignored by the root `.gitignore`.
+- **Reference voices:** use Rucci's own voice or a voice with clear permission. Never clone a
+  real person's voice without consent.
+- **Commercial use:** only models whose license allows it (Apache-2.0, MIT). Check the model
+  card before adding a new model.
+- **Disk:** keep everything on C:. D: is almost full.
+- **Ask before installing** anything (Python packages, PyTorch, model downloads).
+
+## Known gap vs. ElevenLabs
+Local models don't return word timestamps. The Remotion pipeline needs `words.json` for
+captions, so after generating audio we run forced alignment (Whisper) to get the timings.
