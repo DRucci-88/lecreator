@@ -1,0 +1,17 @@
+# Lab 01 narration (lab-video/01-control-test/script.md), split at every (jeda).
+# One line = one audio part, the same split the video's timing.json uses, so results plug into Lab 01.
+# Channel's own words, not book text.
+Tes sepuluh detik. Ini dalam kendalimu… atau bukan?
+Hampir dua ribu tahun lalu, Epictetus, filsuf yang pernah jadi budak, membagi hidup ke dalam dua kotak. Kiri: yang tergantung pada kita. Kanan: yang bukan.
+Chat kamu dibaca, tapi nggak dibalas.
+Kanan. Balasan dia, urusan dia.
+Jam berapa kamu berangkat.
+Kiri.
+Macet di jalan.
+Kanan.
+Seberapa siap kamu sebelum presentasi.
+Kiri.
+Pendapat orang tentang kamu.
+Kanan. Dan yang ini paling sering bikin capek.
+Coba lihat. Yang bikin kita overthinking hampir semuanya numpuk di kotak kanan. Padahal tenaga kita cuma benar-benar kepakai di kotak kiri.
+Jadi, tiap kali cemas, tanya satu hal: ini di tanganku, atau bukan? Kalau bukan, lepaskan hasilnya. Kalau iya, kerjakan sebaik mungkin.

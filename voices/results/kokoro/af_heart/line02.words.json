@@ -1,132 +1,167 @@
 [
  {
-  "word": "Your",
+  "word": "Hampir",
   "start": 0.275,
-  "end": 0.4
+  "end": 0.625
  },
  {
-  "word": "opinions",
-  "start": 0.4,
-  "end": 1.125
+  "word": "dua",
+  "start": 0.625,
+  "end": 0.85
+ },
+ {
+  "word": "ribu",
+  "start": 0.85,
+  "end": 1.1
+ },
+ {
+  "word": "tahun",
+  "start": 1.1,
+  "end": 1.4
+ },
+ {
+  "word": "lalu",
+  "start": 1.4,
+  "end": 1.85
  },
  {
   "word": ",",
-  "start": 1.125,
-  "end": 1.2
- },
- {
-  "word": "your",
-  "start": 1.2,
-  "end": 1.363
- },
- {
-  "word": "choices",
-  "start": 1.363,
+  "start": 1.85,
   "end": 1.95
  },
  {
-  "word": ",",
+  "word": "Epictetus",
   "start": 1.95,
-  "end": 2.025
- },
- {
-  "word": "and",
-  "start": 2.025,
-  "end": 2.138
- },
- {
-  "word": "your",
-  "start": 2.138,
-  "end": 2.275
- },
- {
-  "word": "effort",
-  "start": 2.275,
-  "end": 2.6
- },
- {
-  "word": "belong",
-  "start": 2.6,
-  "end": 3.025
- },
- {
-  "word": "to",
-  "start": 3.025,
-  "end": 3.15
- },
- {
-  "word": "you",
-  "start": 3.15,
-  "end": 3.675
- },
- {
-  "word": ".",
-  "start": 3.675,
-  "end": 3.888
- },
- {
-  "word": "The",
-  "start": 3.888,
-  "end": 4.037
- },
- {
-  "word": "weather",
-  "start": 4.037,
-  "end": 4.5
+  "end": 2.775
  },
  {
   "word": ",",
-  "start": 4.5,
-  "end": 4.575
+  "start": 2.775,
+  "end": 2.85
  },
  {
-  "word": "the",
-  "start": 4.575,
+  "word": "filsuf",
+  "start": 2.85,
+  "end": 3.275
+ },
+ {
+  "word": "yang",
+  "start": 3.275,
+  "end": 3.525
+ },
+ {
+  "word": "pernah",
+  "start": 3.525,
+  "end": 3.825
+ },
+ {
+  "word": "jadi",
+  "start": 3.825,
+  "end": 4.125
+ },
+ {
+  "word": "budak",
+  "start": 4.125,
+  "end": 4.6
+ },
+ {
+  "word": ",",
+  "start": 4.6,
   "end": 4.675
  },
  {
-  "word": "traffic",
+  "word": "membagi",
   "start": 4.675,
-  "end": 5.175
+  "end": 5.125
  },
  {
-  "word": ",",
-  "start": 5.175,
-  "end": 5.213
+  "word": "hidup",
+  "start": 5.125,
+  "end": 5.425
  },
  {
-  "word": "and",
-  "start": 5.213,
-  "end": 5.325
+  "word": "ke",
+  "start": 5.425,
+  "end": 5.55
  },
  {
-  "word": "other",
-  "start": 5.325,
-  "end": 5.575
+  "word": "dalam",
+  "start": 5.55,
+  "end": 5.9
  },
  {
-  "word": "people's",
-  "start": 5.575,
-  "end": 6.013
+  "word": "dua",
+  "start": 5.9,
+  "end": 6.125
  },
  {
-  "word": "moods",
-  "start": 6.013,
-  "end": 6.325
- },
- {
-  "word": "do",
-  "start": 6.325,
-  "end": 6.5
- },
- {
-  "word": "not",
-  "start": 6.5,
-  "end": 7.1
+  "word": "kotak",
+  "start": 6.125,
+  "end": 6.725
  },
  {
   "word": ".",
-  "start": 7.1,
-  "end": 7.25
+  "start": 6.725,
+  "end": 6.95
+ },
+ {
+  "word": "Kiri",
+  "start": 6.95,
+  "end": 7.625
+ },
+ {
+  "word": ":",
+  "start": 7.625,
+  "end": 7.763
+ },
+ {
+  "word": "yang",
+  "start": 7.763,
+  "end": 8.025
+ },
+ {
+  "word": "tergantung",
+  "start": 8.025,
+  "end": 8.55
+ },
+ {
+  "word": "pada",
+  "start": 8.55,
+  "end": 8.875
+ },
+ {
+  "word": "kita",
+  "start": 8.875,
+  "end": 9.525
+ },
+ {
+  "word": ".",
+  "start": 9.525,
+  "end": 9.688
+ },
+ {
+  "word": "Kanan",
+  "start": 9.688,
+  "end": 10.275
+ },
+ {
+  "word": ":",
+  "start": 10.275,
+  "end": 10.387
+ },
+ {
+  "word": "yang",
+  "start": 10.387,
+  "end": 10.65
+ },
+ {
+  "word": "bukan",
+  "start": 10.65,
+  "end": 11.35
+ },
+ {
+  "word": ".",
+  "start": 11.35,
+  "end": 11.5
  }
 ]

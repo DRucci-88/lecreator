@@ -4,35 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "00d8c3fecae90fab",
+        "id": "5fe9a69c0500eba6",
         "type": "tabs",
         "children": [
           {
-            "id": "aa3782dac6cc7b5a",
+            "id": "64a92f0b2c9a0d5f",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "lecreator-notes.md",
-                "mode": "preview",
-                "source": true
-              },
-              "icon": "lucide-file",
-              "title": "lecreator-notes"
-            }
-          },
-          {
-            "id": "8a7aa4794f626299",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "02-workflow-produksi.md",
+                "file": "bicara-itu-ada-seninya/chapters/chapter-01-ideas.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "02-workflow-produksi"
+              "title": "chapter-01-ideas"
             }
           }
         ]
@@ -202,20 +188,26 @@
       "bases:Create new base": false
     }
   },
-  "active": "c174a38bd7007caf",
+  "active": "64a92f0b2c9a0d5f",
   "lastOpenFiles": [
+    "voices/results/kokoro/af_heart/id-af_hearth.wav",
+    "voices/results/kokoro/af_heart/all - Copy.wav",
+    "voices/kokoro/GUIDE.md",
+    "voices/kokoro/GUIDE-ja.md",
+    "voices/results/kokoro/af_heart/all.words.json",
+    "voices/results/kokoro/af_heart/all.wav",
+    "voices/results/kokoro/af_heart/line14.words.json",
+    "voices/results/kokoro/af_heart/line14.wav",
+    "voices/results/kokoro/af_heart/line13.words.json",
+    "voices/results/kokoro/af_heart/line13.wav",
+    "voices/results/kokoro/af_heart/line12.words.json",
+    "voices/results/kokoro/af_heart/line12.wav",
+    "voices/results/kokoro/af_heart/line11.words.json",
+    "lecreator-notes.md",
+    "voices/00-dasar-pengetahuan.md",
+    "02-workflow-produksi.md",
     "lab-video/CLAUDE.md",
     "CLAUDE.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini/package.json",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini/index.d.cts",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini/index.js",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini/index.d.ts",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini/index.cjs",
-    "lab-video/01-tes-kendali/remotion/node_modules/zod/v4-mini",
-    "lab-video/01-tes-kendali/remotion/node_modules/which/bin/node-which",
-    "lab-video/01-tes-kendali/remotion/node_modules/which/bin",
-    "lab-video/01-tes-kendali/remotion/node_modules/webpack-sources/types/helpers/stringBufferUtils.d.ts",
-    "lab-video/01-tes-kendali/remotion/node_modules/webpack-sources/types/helpers/streamChunksOfSourceMap.d.ts",
     "lab-video/01-tes-kendali/remotion/node_modules/tapable/README.md",
     "lab-video/01-tes-kendali/remotion/node_modules/snake-case/README.md",
     "lab-video/01-tes-kendali/remotion/node_modules/react-refresh/README.md",
@@ -234,12 +226,6 @@
     "lab-video/01-tes-kendali/remotion/node_modules/electron-to-chromium/README.md",
     "lab-video/01-tes-kendali/remotion/node_modules/client-zip/README.md",
     "lab-video/01-tes-kendali/remotion/node_modules/client-zip/CHANGES.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/browserslist/README.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/@types/json-schema/README.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/@svgr/hast-util-to-babel-ast/README.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/@svgr/babel-preset/README.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/@svgr/babel-plugin-svg-em-dimensions/README.md",
-    "lab-video/01-tes-kendali/remotion/node_modules/@svgr/babel-plugin-svg-dynamic-title/README.md",
     "lab-video/01-tes-kendali/remotion/out/still.png",
     "lab-video/01-tes-kendali/remotion/node_modules/@remotion/studio-server/web/coding-agent-icons/cursor.png",
     "lab-video/01-tes-kendali/remotion/node_modules/@remotion/studio-server/web/coding-agent-icons/copilot.png",

@@ -13,7 +13,7 @@ Indonesian first, English too; two separate models is acceptable. Commercial You
 
 | Model | Size | License | Notes |
 |---|---|---|---|
-| **Audio8-TTS-Realistic-Air** (Edge0), **top pick** | 0.6B | Apache-2.0 (commercial OK) | Indonesian is officially one of its 23 languages, and English is included, so one model could cover both. Clones a voice from a short reference clip. No Indonesian quality benchmark exists, so it must be judged by ear. |
+| **Audio8-TTS-Realistic-Air** (Edge0), **top pick** | 0.6B | Apache-2.0 (commercial OK) | Indonesian is officially one of its 23 languages, and English is included, so one model could cover both. Clones a voice from a short reference clip. Re-checked 2026-12-14 on the model card: Indonesian word error rate 13.7% (CV3) / 2.1% (MiniMax set), vs English 2.9% / 2.2%, so weaker than English; judge by ear. ~2.6 GB download (no GGUF needed). Setup: `audio8/GUIDE.md`. |
 | Chatterbox Indonesian (community fine-tune) | 0.5B | Apache-2.0 per earlier notes, **[CEK]** | Indonesian-only Chatterbox variant. The exact repo from earlier notes (`grandhigh/Chatterbox-TTS-Indonesian`) could not be re-found; only a Hugging Face Space with that name was found. Confirm the URL before use. |
 
 ## English

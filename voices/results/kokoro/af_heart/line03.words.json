@@ -1,107 +1,42 @@
 [
  {
-  "word": "Epictetus",
+  "word": "Chat",
   "start": 0.275,
-  "end": 0.988
+  "end": 0.525
  },
  {
-  "word": "taught",
-  "start": 0.988,
-  "end": 1.25
+  "word": "kamu",
+  "start": 0.525,
+  "end": 0.787
  },
  {
-  "word": "this",
-  "start": 1.25,
-  "end": 1.438
- },
- {
-  "word": "idea",
-  "start": 1.438,
-  "end": 1.938
- },
- {
-  "word": "nearly",
-  "start": 1.938,
-  "end": 2.35
- },
- {
-  "word": "two",
-  "start": 2.35,
-  "end": 2.638
- },
- {
-  "word": "thousand",
-  "start": 2.638,
-  "end": 3.038
- },
- {
-  "word": "years",
-  "start": 3.038,
-  "end": 3.237
- },
- {
-  "word": "ago",
-  "start": 3.237,
-  "end": 3.825
+  "word": "dibaca",
+  "start": 0.787,
+  "end": 1.375
  },
  {
   "word": ",",
-  "start": 3.825,
-  "end": 3.95
+  "start": 1.375,
+  "end": 1.5
  },
  {
-  "word": "and",
-  "start": 3.95,
-  "end": 4.075
+  "word": "tapi",
+  "start": 1.5,
+  "end": 1.825
  },
  {
-  "word": "Marcus",
-  "start": 4.075,
-  "end": 4.438
+  "word": "nggak",
+  "start": 1.825,
+  "end": 2.375
  },
  {
-  "word": "Aurelius",
-  "start": 4.438,
-  "end": 5.188
- },
- {
-  "word": "wrote",
-  "start": 5.188,
-  "end": 5.438
- },
- {
-  "word": "about",
-  "start": 5.438,
-  "end": 5.725
- },
- {
-  "word": "it",
-  "start": 5.725,
-  "end": 5.875
- },
- {
-  "word": "in",
-  "start": 5.875,
-  "end": 5.963
- },
- {
-  "word": "his",
-  "start": 5.963,
-  "end": 6.125
- },
- {
-  "word": "private",
-  "start": 6.125,
-  "end": 6.475
- },
- {
-  "word": "journal",
-  "start": 6.475,
-  "end": 7.15
+  "word": "dibalas",
+  "start": 2.375,
+  "end": 3.175
  },
  {
   "word": ".",
-  "start": 7.15,
-  "end": 7.3
+  "start": 3.175,
+  "end": 3.325
  }
 ]

@@ -1,0 +1,52 @@
+[
+ {
+  "word": "Kanan",
+  "start": 0.275,
+  "end": 0.775
+ },
+ {
+  "word": ".",
+  "start": 0.775,
+  "end": 0.875
+ },
+ {
+  "word": "Dan",
+  "start": 0.875,
+  "end": 1.125
+ },
+ {
+  "word": "yang",
+  "start": 1.125,
+  "end": 1.312
+ },
+ {
+  "word": "ini",
+  "start": 1.312,
+  "end": 1.55
+ },
+ {
+  "word": "paling",
+  "start": 1.55,
+  "end": 1.988
+ },
+ {
+  "word": "sering",
+  "start": 1.988,
+  "end": 2.35
+ },
+ {
+  "word": "bikin",
+  "start": 2.35,
+  "end": 2.675
+ },
+ {
+  "word": "capek",
+  "start": 2.675,
+  "end": 3.375
+ },
+ {
+  "word": ".",
+  "start": 3.375,
+  "end": 3.525
+ }
+]

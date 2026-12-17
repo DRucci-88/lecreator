@@ -1,0 +1,27 @@
+[
+ {
+  "word": "Pendapat",
+  "start": 0.25,
+  "end": 0.75
+ },
+ {
+  "word": "orang",
+  "start": 0.75,
+  "end": 1.025
+ },
+ {
+  "word": "tentang",
+  "start": 1.025,
+  "end": 1.4
+ },
+ {
+  "word": "kamu",
+  "start": 1.4,
+  "end": 2.05
+ },
+ {
+  "word": ".",
+  "start": 2.05,
+  "end": 2.225
+ }
+]

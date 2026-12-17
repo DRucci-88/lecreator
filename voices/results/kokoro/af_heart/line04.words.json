@@ -1,77 +1,42 @@
 [
  {
-  "word": "Henry",
+  "word": "Kanan",
   "start": 0.275,
-  "end": 0.65
- },
- {
-  "word": "Manampiring",
-  "start": 0.65,
-  "end": 1.5
- },
- {
-  "word": "brought",
-  "start": 1.5,
-  "end": 1.8
- },
- {
-  "word": "Stoicism",
-  "start": 1.8,
-  "end": 2.5
- },
- {
-  "word": "to",
-  "start": 2.5,
-  "end": 2.638
- },
- {
-  "word": "many",
-  "start": 2.638,
-  "end": 2.962
- },
- {
-  "word": "Indonesian",
-  "start": 2.962,
-  "end": 3.575
- },
- {
-  "word": "readers",
-  "start": 3.575,
-  "end": 4.025
- },
- {
-  "word": "with",
-  "start": 4.025,
-  "end": 4.162
- },
- {
-  "word": "his",
-  "start": 4.162,
-  "end": 4.338
- },
- {
-  "word": "book",
-  "start": 4.338,
-  "end": 4.85
- },
- {
-  "word": ",",
-  "start": 4.85,
-  "end": 4.987
- },
- {
-  "word": "Filosofi",
-  "start": 4.987,
-  "end": 5.7
- },
- {
-  "word": "Teras",
-  "start": 5.7,
-  "end": 6.425
+  "end": 0.75
  },
  {
   "word": ".",
-  "start": 6.425,
-  "end": 6.575
+  "start": 0.75,
+  "end": 0.825
+ },
+ {
+  "word": "Balasan",
+  "start": 0.825,
+  "end": 1.35
+ },
+ {
+  "word": "dia",
+  "start": 1.35,
+  "end": 1.675
+ },
+ {
+  "word": ",",
+  "start": 1.675,
+  "end": 1.725
+ },
+ {
+  "word": "urusan",
+  "start": 1.725,
+  "end": 2.2
+ },
+ {
+  "word": "dia",
+  "start": 2.2,
+  "end": 2.825
+ },
+ {
+  "word": ".",
+  "start": 2.825,
+  "end": 3.0
  }
 ]

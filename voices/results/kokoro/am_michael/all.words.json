@@ -1,0 +1,764 @@
+[
+ {
+  "word": "Some",
+  "start": 0.4,
+  "end": 0.637,
+  "line": 1
+ },
+ {
+  "word": "things",
+  "start": 0.637,
+  "end": 0.975,
+  "line": 1
+ },
+ {
+  "word": "are",
+  "start": 0.975,
+  "end": 1.1,
+  "line": 1
+ },
+ {
+  "word": "within",
+  "start": 1.1,
+  "end": 1.337,
+  "line": 1
+ },
+ {
+  "word": "our",
+  "start": 1.337,
+  "end": 1.475,
+  "line": 1
+ },
+ {
+  "word": "control",
+  "start": 1.475,
+  "end": 2.35,
+  "line": 1
+ },
+ {
+  "word": ",",
+  "start": 2.35,
+  "end": 2.475,
+  "line": 1
+ },
+ {
+  "word": "and",
+  "start": 2.475,
+  "end": 2.612,
+  "line": 1
+ },
+ {
+  "word": "some",
+  "start": 2.612,
+  "end": 2.888,
+  "line": 1
+ },
+ {
+  "word": "things",
+  "start": 2.888,
+  "end": 3.225,
+  "line": 1
+ },
+ {
+  "word": "are",
+  "start": 3.225,
+  "end": 3.35,
+  "line": 1
+ },
+ {
+  "word": "not",
+  "start": 3.35,
+  "end": 4.025,
+  "line": 1
+ },
+ {
+  "word": ".",
+  "start": 4.025,
+  "end": 4.2,
+  "line": 1
+ },
+ {
+  "word": "Your",
+  "start": 5.275,
+  "end": 5.425,
+  "line": 2
+ },
+ {
+  "word": "opinions",
+  "start": 5.425,
+  "end": 6.1,
+  "line": 2
+ },
+ {
+  "word": ",",
+  "start": 6.1,
+  "end": 6.15,
+  "line": 2
+ },
+ {
+  "word": "your",
+  "start": 6.15,
+  "end": 6.338,
+  "line": 2
+ },
+ {
+  "word": "choices",
+  "start": 6.338,
+  "end": 6.925,
+  "line": 2
+ },
+ {
+  "word": ",",
+  "start": 6.925,
+  "end": 6.975,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 6.975,
+  "end": 7.088,
+  "line": 2
+ },
+ {
+  "word": "your",
+  "start": 7.088,
+  "end": 7.262,
+  "line": 2
+ },
+ {
+  "word": "effort",
+  "start": 7.262,
+  "end": 7.6,
+  "line": 2
+ },
+ {
+  "word": "belong",
+  "start": 7.6,
+  "end": 8.063,
+  "line": 2
+ },
+ {
+  "word": "to",
+  "start": 8.063,
+  "end": 8.212,
+  "line": 2
+ },
+ {
+  "word": "you",
+  "start": 8.212,
+  "end": 8.775,
+  "line": 2
+ },
+ {
+  "word": ".",
+  "start": 8.775,
+  "end": 8.962,
+  "line": 2
+ },
+ {
+  "word": "The",
+  "start": 8.962,
+  "end": 9.113,
+  "line": 2
+ },
+ {
+  "word": "weather",
+  "start": 9.113,
+  "end": 9.55,
+  "line": 2
+ },
+ {
+  "word": ",",
+  "start": 9.55,
+  "end": 9.6,
+  "line": 2
+ },
+ {
+  "word": "the",
+  "start": 9.6,
+  "end": 9.712,
+  "line": 2
+ },
+ {
+  "word": "traffic",
+  "start": 9.712,
+  "end": 10.275,
+  "line": 2
+ },
+ {
+  "word": ",",
+  "start": 10.275,
+  "end": 10.312,
+  "line": 2
+ },
+ {
+  "word": "and",
+  "start": 10.312,
+  "end": 10.425,
+  "line": 2
+ },
+ {
+  "word": "other",
+  "start": 10.425,
+  "end": 10.675,
+  "line": 2
+ },
+ {
+  "word": "people's",
+  "start": 10.675,
+  "end": 11.113,
+  "line": 2
+ },
+ {
+  "word": "moods",
+  "start": 11.113,
+  "end": 11.5,
+  "line": 2
+ },
+ {
+  "word": "do",
+  "start": 11.5,
+  "end": 11.675,
+  "line": 2
+ },
+ {
+  "word": "not",
+  "start": 11.675,
+  "end": 12.35,
+  "line": 2
+ },
+ {
+  "word": ".",
+  "start": 12.35,
+  "end": 12.525,
+  "line": 2
+ },
+ {
+  "word": "Epictetus",
+  "start": 13.6,
+  "end": 14.287,
+  "line": 3
+ },
+ {
+  "word": "taught",
+  "start": 14.287,
+  "end": 14.575,
+  "line": 3
+ },
+ {
+  "word": "this",
+  "start": 14.575,
+  "end": 14.8,
+  "line": 3
+ },
+ {
+  "word": "idea",
+  "start": 14.8,
+  "end": 15.388,
+  "line": 3
+ },
+ {
+  "word": "nearly",
+  "start": 15.388,
+  "end": 15.8,
+  "line": 3
+ },
+ {
+  "word": "two",
+  "start": 15.8,
+  "end": 16.087,
+  "line": 3
+ },
+ {
+  "word": "thousand",
+  "start": 16.087,
+  "end": 16.525,
+  "line": 3
+ },
+ {
+  "word": "years",
+  "start": 16.525,
+  "end": 16.85,
+  "line": 3
+ },
+ {
+  "word": "ago",
+  "start": 16.85,
+  "end": 17.5,
+  "line": 3
+ },
+ {
+  "word": ",",
+  "start": 17.5,
+  "end": 17.637,
+  "line": 3
+ },
+ {
+  "word": "and",
+  "start": 17.637,
+  "end": 17.775,
+  "line": 3
+ },
+ {
+  "word": "Marcus",
+  "start": 17.775,
+  "end": 18.225,
+  "line": 3
+ },
+ {
+  "word": "Aurelius",
+  "start": 18.225,
+  "end": 19.05,
+  "line": 3
+ },
+ {
+  "word": "wrote",
+  "start": 19.05,
+  "end": 19.325,
+  "line": 3
+ },
+ {
+  "word": "about",
+  "start": 19.325,
+  "end": 19.65,
+  "line": 3
+ },
+ {
+  "word": "it",
+  "start": 19.65,
+  "end": 19.8,
+  "line": 3
+ },
+ {
+  "word": "in",
+  "start": 19.8,
+  "end": 19.887,
+  "line": 3
+ },
+ {
+  "word": "his",
+  "start": 19.887,
+  "end": 20.063,
+  "line": 3
+ },
+ {
+  "word": "private",
+  "start": 20.063,
+  "end": 20.512,
+  "line": 3
+ },
+ {
+  "word": "journal",
+  "start": 20.512,
+  "end": 21.3,
+  "line": 3
+ },
+ {
+  "word": ".",
+  "start": 21.3,
+  "end": 21.475,
+  "line": 3
+ },
+ {
+  "word": "Henry",
+  "start": 22.55,
+  "end": 22.962,
+  "line": 4
+ },
+ {
+  "word": "Manampiring",
+  "start": 22.962,
+  "end": 23.85,
+  "line": 4
+ },
+ {
+  "word": "brought",
+  "start": 23.85,
+  "end": 24.163,
+  "line": 4
+ },
+ {
+  "word": "Stoicism",
+  "start": 24.163,
+  "end": 24.925,
+  "line": 4
+ },
+ {
+  "word": "to",
+  "start": 24.925,
+  "end": 25.063,
+  "line": 4
+ },
+ {
+  "word": "many",
+  "start": 25.063,
+  "end": 25.438,
+  "line": 4
+ },
+ {
+  "word": "Indonesian",
+  "start": 25.438,
+  "end": 26.1,
+  "line": 4
+ },
+ {
+  "word": "readers",
+  "start": 26.1,
+  "end": 26.55,
+  "line": 4
+ },
+ {
+  "word": "with",
+  "start": 26.55,
+  "end": 26.688,
+  "line": 4
+ },
+ {
+  "word": "his",
+  "start": 26.688,
+  "end": 26.863,
+  "line": 4
+ },
+ {
+  "word": "book",
+  "start": 26.863,
+  "end": 27.45,
+  "line": 4
+ },
+ {
+  "word": ",",
+  "start": 27.45,
+  "end": 27.625,
+  "line": 4
+ },
+ {
+  "word": "Filosofi",
+  "start": 27.625,
+  "end": 28.462,
+  "line": 4
+ },
+ {
+  "word": "Teras",
+  "start": 28.462,
+  "end": 29.35,
+  "line": 4
+ },
+ {
+  "word": ".",
+  "start": 29.35,
+  "end": 29.525,
+  "line": 4
+ },
+ {
+  "word": "This",
+  "start": 30.6,
+  "end": 30.813,
+  "line": 5
+ },
+ {
+  "word": "short",
+  "start": 30.813,
+  "end": 31.125,
+  "line": 5
+ },
+ {
+  "word": "is",
+  "start": 31.125,
+  "end": 31.263,
+  "line": 5
+ },
+ {
+  "word": "65",
+  "start": 31.263,
+  "end": 32.013,
+  "line": 5
+ },
+ {
+  "word": "seconds",
+  "start": 32.013,
+  "end": 32.4,
+  "line": 5
+ },
+ {
+  "word": "long",
+  "start": 32.4,
+  "end": 33.075,
+  "line": 5
+ },
+ {
+  "word": ".",
+  "start": 33.075,
+  "end": 33.212,
+  "line": 5
+ },
+ {
+  "word": "Quick",
+  "start": 33.212,
+  "end": 33.475,
+  "line": 5
+ },
+ {
+  "word": "quiz",
+  "start": 33.475,
+  "end": 34.25,
+  "line": 5
+ },
+ {
+  "word": ":",
+  "start": 34.25,
+  "end": 34.387,
+  "line": 5
+ },
+ {
+  "word": "is",
+  "start": 34.387,
+  "end": 34.525,
+  "line": 5
+ },
+ {
+  "word": "your",
+  "start": 34.525,
+  "end": 34.7,
+  "line": 5
+ },
+ {
+  "word": "exam",
+  "start": 34.7,
+  "end": 35.212,
+  "line": 5
+ },
+ {
+  "word": "score",
+  "start": 35.212,
+  "end": 35.625,
+  "line": 5
+ },
+ {
+  "word": "fully",
+  "start": 35.625,
+  "end": 35.975,
+  "line": 5
+ },
+ {
+  "word": "within",
+  "start": 35.975,
+  "end": 36.238,
+  "line": 5
+ },
+ {
+  "word": "your",
+  "start": 36.238,
+  "end": 36.35,
+  "line": 5
+ },
+ {
+  "word": "control",
+  "start": 36.35,
+  "end": 37.3,
+  "line": 5
+ },
+ {
+  "word": "?",
+  "start": 37.3,
+  "end": 37.475,
+  "line": 5
+ },
+ {
+  "word": "Hmm",
+  "start": 38.55,
+  "end": 38.7,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 38.7,
+  "end": 38.725,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 38.725,
+  "end": 38.75,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 38.75,
+  "end": 38.788,
+  "line": 6
+ },
+ {
+  "word": "not",
+  "start": 38.788,
+  "end": 39.038,
+  "line": 6
+ },
+ {
+  "word": "quite",
+  "start": 39.038,
+  "end": 39.55,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 39.55,
+  "end": 39.65,
+  "line": 6
+ },
+ {
+  "word": "Your",
+  "start": 39.65,
+  "end": 39.8,
+  "line": 6
+ },
+ {
+  "word": "preparation",
+  "start": 39.8,
+  "end": 40.45,
+  "line": 6
+ },
+ {
+  "word": "is",
+  "start": 40.45,
+  "end": 40.613,
+  "line": 6
+ },
+ {
+  "word": "yours",
+  "start": 40.613,
+  "end": 41.05,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 41.05,
+  "end": 41.088,
+  "line": 6
+ },
+ {
+  "word": "The",
+  "start": 41.088,
+  "end": 41.213,
+  "line": 6
+ },
+ {
+  "word": "final",
+  "start": 41.213,
+  "end": 41.625,
+  "line": 6
+ },
+ {
+  "word": "number",
+  "start": 41.625,
+  "end": 42.125,
+  "line": 6
+ },
+ {
+  "word": "?",
+  "start": 42.125,
+  "end": 42.237,
+  "line": 6
+ },
+ {
+  "word": "Not",
+  "start": 42.237,
+  "end": 42.475,
+  "line": 6
+ },
+ {
+  "word": "entirely",
+  "start": 42.475,
+  "end": 43.575,
+  "line": 6
+ },
+ {
+  "word": ".",
+  "start": 43.575,
+  "end": 43.75,
+  "line": 6
+ },
+ {
+  "word": "Dikotomi",
+  "start": 44.825,
+  "end": 45.375,
+  "line": 7
+ },
+ {
+  "word": "kendali",
+  "start": 45.375,
+  "end": 46.15,
+  "line": 7
+ },
+ {
+  "word": "adalah",
+  "start": 46.15,
+  "end": 46.588,
+  "line": 7
+ },
+ {
+  "word": "ide",
+  "start": 46.588,
+  "end": 46.863,
+  "line": 7
+ },
+ {
+  "word": "sederhana",
+  "start": 46.863,
+  "end": 47.925,
+  "line": 7
+ },
+ {
+  "word": ":",
+  "start": 47.925,
+  "end": 48.1,
+  "line": 7
+ },
+ {
+  "word": "fokus",
+  "start": 48.1,
+  "end": 48.562,
+  "line": 7
+ },
+ {
+  "word": "pada",
+  "start": 48.562,
+  "end": 48.9,
+  "line": 7
+ },
+ {
+  "word": "hal",
+  "start": 48.9,
+  "end": 49.237,
+  "line": 7
+ },
+ {
+  "word": "yang",
+  "start": 49.237,
+  "end": 49.5,
+  "line": 7
+ },
+ {
+  "word": "bisa",
+  "start": 49.5,
+  "end": 49.838,
+  "line": 7
+ },
+ {
+  "word": "kita",
+  "start": 49.838,
+  "end": 50.163,
+  "line": 7
+ },
+ {
+  "word": "kendalikan",
+  "start": 50.163,
+  "end": 51.2,
+  "line": 7
+ },
+ {
+  "word": ".",
+  "start": 51.2,
+  "end": 51.35,
+  "line": 7
+ }
+]
