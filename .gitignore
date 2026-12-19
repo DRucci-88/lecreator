@@ -26,6 +26,11 @@ dist/
 *.wav
 # exception: generated TTS test audio is committed (see voices/README.md)
 !voices/results/**/*.wav
+# ...but never a clone of someone else's voice (public repo). Clones of a third-party reference
+# are named ref-ext-* / references/ext-*; their reference transcripts and target texts stay local too.
+voices/results/**/ref-ext-*/
+voices/references/ext-*
+voices/test-scripts/ext-*
 *.m4a
 *.flac
 
