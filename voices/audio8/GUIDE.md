@@ -34,6 +34,19 @@ New terms:
 The model card's own benchmark shows **Indonesian is weaker than English** (CV3 word error rate 13.7% vs 2.9%;
 another test set gives 2.1%). So: judge by ear, and expect to regenerate some lines.
 
+## What we found so far (2026-12-19/20, RTX 3050 6 GB)
+
+| Finding | Detail | What to do |
+|---|---|---|
+| **Long Indonesian text stops early** | Given a whole script, it says 1–2 sentences, then ends by itself (end-of-speech, not a cut-off). Whole id-01: 9 s (no ref), 3.4–4.0 s (demo22 ref, 2 seeds). English is fine: whole en-01 = 47.8 s. | Indonesian: `--merge` with **short blocks** (≤ ~15 s, 1–4 short sentences). Step 2b. |
+| **Codec in bf16 sounds grainy/metallic** | The model's own `decode_audio()` always runs the codec in bf16 on GPU. Same tokens decoded in bf16 vs fp32 differ by noise only 39 dB below the voice. | The script decodes in fp32 (default). Older results are bf16: their `run.json` has no `codec_dtype`. |
+| **No reference = foreign accent, flat rhythm** | Without `--ref` it invents a random speaker, often not Indonesian. | Always clone a voice (Steps 3–4). |
+| **Clone copies the style, not just the voice** | With the slow, dramatic demo22 reference, id-01 took 83.7 s vs ~60 s without a reference. | Record the reference in the exact tone and pace you want for narration. |
+| **Line by line sounds choppy** | Each line is a separate generation: pitch/energy reset, every line ends "final", gaps are digital silence. | `--merge` blocks (quiz Q&A lines together). |
+| **Slow** | RTF 2–3.4: a 60 s narration takes ~2–3.5 min. Kokoro is near-instant. | Fine for batch work; not for quick iterations. |
+| **VRAM** | 2.5–4.2 GB for short parts; a 48 s merged English part peaked at **7.7 GB** (over 6 GB: the driver spills into RAM). | Keep parts ≤ ~40 s. |
+| **Setup matches the official demo** | demo22 reference + its text: our 14.49 s vs the demo's 14.35 s. | — |
+
 ---
 
 ## Step 0: Listen before installing
@@ -77,24 +90,28 @@ Line by line, each line is a **separate generation**: the model starts fresh eve
 and pitch reset, every line ends on a "final" falling tone, and `--join` glues them with digital silence.
 That's the "mute button" feel. With `--merge` the whole block is one text, and the punctuation does the pacing:
 ```powershell
-uv run audio8_tts.py ..\test-scripts\id-01.txt --merge
+uv run audio8_tts.py ..\test-scripts\en-01.txt --merge --name noref-seed42-en
 ```
-- Output: `noref-seed42-merged\part01.wav` (one file per block; a **blank line** in the text file starts a new block).
+- Output: `noref-seed42-en\part01.wav` (one file per block; a **blank line** in the text file starts a new block).
 - Shape pauses with punctuation: `.` short stop, `…` hesitation, `?` rising question, `,` breath; a new
   paragraph = new part.
-- **Tested 2026-12-19/20: long Indonesian blocks fail, long English blocks work.** The model gets the whole
-  text but emits end-of-speech after 1–2 Indonesian sentences: whole id-01 stopped at 9 s (no ref) and
-  3.4–4.0 s (demo22 ref, 2 seeds, also with `...` instead of `…`); without line 1 it stopped at 19.8 s of ~76 s.
-  The whole en-01 (7 sentences, demo22 ref) ran to the end: 47.8 s. Likely the model saw mostly short
-  Indonesian clips in training [CEK]. Its own default `max_new_tokens` is 512 (~24 s). Use short blocks: `..\test-scripts\id-01-blocks.txt` groups id-01 into
-  7 blocks of ~5–13 s (the quiz Q&A lines go together, which is where the gaps hurt most):
+- **Indonesian: short blocks only.** Long Indonesian blocks fail, long English blocks work (tested
+  2026-12-19/20). The model gets the whole text but emits end-of-speech after 1–2 Indonesian sentences:
+  - whole id-01: stopped at 9 s (no ref) and 3.4–4.0 s (demo22 ref, seeds 42 and 7, also with `...` instead of `…`)
+  - id-01 without line 1: stopped at 19.8 s of ~76 s
+  - whole en-01 (7 sentences, demo22 ref): ran to the end, 47.8 s
+
+  Likely the model saw mostly short Indonesian clips in training [CEK]; its own default `max_new_tokens` is
+  512 (~24 s). `..\test-scripts\id-01-blocks.txt` groups id-01 into 7 blocks of ~5–16 s (the quiz Q&A lines
+  go together, which is where the gaps hurt most). All 7 blocks finished, with and without a reference:
   ```powershell
   uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --merge --join 0.4 --name noref-seed42-blocks
   ```
-- **Hard ceiling:** the model handles at most **2048 tokens = prompt + audio** (~95 s minus the prompt). id-01 merged is
-  ~244 text tokens + ~1,300 audio tokens, so it fits. A reference voice uses ~22 tokens per second of clip, so
-  with a 15 s reference it gets tight: split into 2 parts with a blank line. If a part runs out, it prints
-  `no end-of-speech: probably cut off`.
+  Check each block's duration against the line-by-line run: much shorter = it stopped early.
+- **Hard ceiling:** the model handles at most **2048 tokens = prompt + audio** (~95 s minus the prompt;
+  `max_seq_len` in `config.json`, enforced in `generate()` in `modeling_arktts.py`). A reference voice uses ~22
+  tokens per second of clip plus its transcript. If a part runs out, it prints `no end-of-speech: probably cut off`.
+- **VRAM:** a 48 s part peaked at 7.7 GB on the 6 GB card (Windows spills the rest into RAM, slower). Keep parts ≤ ~40 s.
 - Trade-off: one bad word means regenerating the whole part (with another `--seed`), and long generations can
   drift more. For video work, parts of ~20–40 s (one scene each) are the sweet spot; the editor timeline then
   places each part.
@@ -123,6 +140,17 @@ Cloning it makes every line sound like that same speaker.
 
 `references\*.wav` is gitignored (your voice stays off the public repo); the `.txt` transcripts are tracked.
 
+**C. Benchmark only: the official demo's reference (`ext-` = someone else's voice)**
+To check that your setup matches the authors', use a reference from the
+[demo page](https://edge0-ai.github.io/Audio8_TTS/realistic-0.6b/) and compare with their output. Done with
+Example 22 (2026-12-20): `references\ext-demo22.wav` (18.1 s, already mono 44.1 kHz) + `ext-demo22.txt`, their
+output `ext-demo22-official-output.wav`, target text `..\test-scripts\ext-en-demo22.txt`. The voice belongs to
+someone else (it sounds like a game character's voice actor [CEK]), so **everything named `ext-*`, and every
+result folder `ref-ext-*`, is gitignored** and must never be used on the channel.
+```powershell
+uv run audio8_tts.py ..\test-scripts\ext-en-demo22.txt --ref ..\references\ext-demo22.wav --name ref-ext-demo22
+```
+
 ## Step 4: Clone
 
 ```powershell
@@ -135,6 +163,7 @@ prints the FFmpeg command to fix it.
 
 ```powershell
 # pronunciation traps: numbers, dates, names, English loanwords, abbreviations, a question, an English line
+# (id-02.txt is not written yet)
 uv run audio8_tts.py ..\test-scripts\id-02.txt --ref ..\references\rucci-01.wav
 
 # a bad line? regenerate only that one with another seed (other lines stay as they are)
@@ -169,6 +198,8 @@ Compare `all.wav` with Kokoro's English and, if you have it, the ElevenLabs vers
 | Asks "Do you wish to run the custom code?" | `trust_remote_code` | Shouldn't happen (the script passes it); answer only after reading this guide's note |
 | `CUDA out of memory` | Other GPU apps open, or a very long line | Close browser/games; split long lines |
 | Line ends early, repeats, or babbles | Sampling went wrong | `--only N --seed <other>`; lower `--temperature`; shorten the line |
+| Merged Indonesian part stops after 1–2 sentences (no warning) | Model limitation with long Indonesian text | Shorter blocks (Step 2b) |
+| Speech much slower than expected | The clone copies the reference's pace | Use a reference spoken at narration pace |
 | Warning `no end-of-speech: probably cut off` | Line/part too long for `--max-new-tokens` or the 2048-token limit | Raise `--max-new-tokens`, or split with a blank line (`--merge`) |
 | Metallic / grainy sound | Codec decoded in bf16 (the model's `decode_audio()` default on GPU) | Script default `--codec-dtype fp32` (since 2026-12-19); older results were bf16 |
 | Foreign accent, flat rhythm (no `--ref`) | The model invents a random speaker, often not Indonesian | Clone an Indonesian voice (Steps 3–4) |
@@ -182,8 +213,10 @@ Compare `all.wav` with Kokoro's English and, if you have it, the ElevenLabs vers
 | File | Purpose |
 |---|---|
 | `pyproject.toml`, `.python-version`, `uv.lock` | Environment (commit `uv.lock` after `uv sync`) |
-| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`) |
+| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`, `--codec-dtype`) |
 | `..\test-scripts\id-01.txt` | Lab 01 narration, split at each `(jeda)` |
-| `..\test-scripts\id-02.txt` | Pronunciation traps |
-| `..\references\` | Reference clips (WAV not in git) + transcripts |
-| `..\results\audio8\<name>\` | Output WAVs + `run.json` |
+| `..\test-scripts\id-01-blocks.txt` | Same narration in 7 short blocks for `--merge` |
+| `..\test-scripts\id-02.txt` | Pronunciation traps (not written yet) |
+| `..\references\` | Reference clips (WAV not in git) + transcripts; `ext-*` = not ours, not in git |
+| `..\results\audio8\<name>\` | Output WAVs + `run.json`; `ref-ext-*` not in git |
+| `..\results\audio8\codec-check-bf16\`, `codec-check-fp32\` | Same tokens, two codec precisions (listen A/B) |
