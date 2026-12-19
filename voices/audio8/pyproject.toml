@@ -1,0 +1,26 @@
+[project]
+name = "voices-audio8"
+version = "0.1.0"
+description = "Audio8-TTS-Realistic-Air local TTS test (Indonesian) for lecreator"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.5,<2.16",            # CUDA build, from the index below. <2.16: the model codec uses
+                                   # @torch.jit.script, which torch 2.16 removed
+    "transformers>=4.57,<5",       # model card: tested with 4.57.3; 5.x not supported
+    "safetensors>=0.4",            # model weight format
+    "soundfile",                   # reads the reference WAV, writes output WAVs
+    "numpy",
+    # torchaudio is left out on purpose: the model only uses it to resample a reference clip
+    # that isn't 44.1 kHz. We prepare the reference at 44.1 kHz with FFmpeg instead (see GUIDE.md).
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]
