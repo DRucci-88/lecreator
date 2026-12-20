@@ -121,17 +121,9 @@ uv run audio8_tts.py ..\test-scripts\en-01.txt --merge --name noref-seed42-en
 For one consistent voice you need a reference clip. Two options:
 
 **A. Your own voice (best for the channel, no permission issues)**
-1. Record ~8–15 s with the Windows **Sound Recorder** app. Quiet room, phone/laptop mic is OK, no music,
-   speak in the tone you want for narration (calm, friendly explainer). Example text:
-   "Halo, aku Rucci. Di kanal ini aku jelasin isi buku dengan bahasa yang gampang, satu ide dalam satu video."
-2. Convert to what the model wants: mono, 44.1 kHz WAV, trimmed:
-   ```powershell
-   mkdir ..\references
-   ffmpeg -i "$env:USERPROFILE\Documents\Sound Recordings\Recording.m4a" -ac 1 -ar 44100 -t 15 ..\references\rucci-01.wav
-   ```
-   `-ac 1` = mono, `-ar 44100` = 44.1 kHz, `-t 15` = keep at most 15 s. (Check your actual recording path.)
-3. Write the **exact** words you said, including "eh"/"hmm" if you said them, into `..\references\rucci-01.txt`.
-   A wrong transcript is the #1 cause of bad clones.
+Full procedure (record, measure, cut, level, check, transcript): **"Recording and editing a reference voice"
+in `voices/README.md`**. Done 2026-12-21: five clips in different tones, `rucci-warm`, `rucci-explainer`,
+`rucci-everyday`, `rucci-calm`, `rucci-energic` (`.wav` + `.txt` in `..\references\`).
 
 **B. A generated voice you liked in Step 2**
 Pick the best `lineNN.wav` (clear, 5–15 s; line 02 or 14 are long enough), copy it to
@@ -153,25 +145,31 @@ uv run audio8_tts.py ..\test-scripts\ext-en-demo22.txt --ref ..\references\ext-d
 
 ## Step 4: Clone
 
+Indonesian must go in short blocks (Step 2b). First a quick pass with every reference on three blocks
+(2 = long explanation, 4 = quiz Q&A, 7 = closing), then the full file with the best one:
 ```powershell
-uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-01.wav --join
+foreach ($r in "warm","explainer","everyday","calm","energic") {
+  uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-$r.wav --merge --only 2,4,7
+}
+uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-calm.wav --merge --join 0.4
 ```
-Output goes to `voices\results\audio8\ref-rucci-01\`. If the clip isn't mono 44.1 kHz, the script stops and
-prints the FFmpeg command to fix it.
+Output goes to `voices\results\audio8\ref-rucci-<tone>\`. If a clip isn't mono 44.1 kHz, the script stops and
+prints the FFmpeg command to fix it. Listen for: Indonesian accent (the main question), pace, and whether
+each block is complete.
 
 ## Step 5: Experiments
 
 ```powershell
 # pronunciation traps: numbers, dates, names, English loanwords, abbreviations, a question, an English line
 # (id-02.txt is not written yet)
-uv run audio8_tts.py ..\test-scripts\id-02.txt --ref ..\references\rucci-01.wav
+uv run audio8_tts.py ..\test-scripts\id-02.txt --ref ..\references\rucci-calm.wav
 
 # a bad line? regenerate only that one with another seed (other lines stay as they are)
-uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-01.wav --only 4 --seed 9
+uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-calm.wav --only 4 --seed 9
 
 # steadier vs livelier
-uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-01.wav --temperature 0.5 --name ref-rucci-t05
-uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-01.wav --temperature 0.9 --name ref-rucci-t09
+uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-calm.wav --temperature 0.5 --name ref-rucci-calm-t05
+uv run audio8_tts.py ..\test-scripts\id-01.txt --ref ..\references\rucci-calm.wav --temperature 0.9 --name ref-rucci-calm-t09
 ```
 
 If numbers or abbreviations come out wrong, that's normal for TTS: the fix is usually **writing them the
