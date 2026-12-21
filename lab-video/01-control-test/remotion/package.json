@@ -8,7 +8,9 @@
     "render": "remotion render ControlTest out/lab01-remotion.mp4",
     "still": "remotion still ControlTest out/still.png --frame=1500",
     "typecheck": "tsc --noEmit",
-    "tts": "node tools/tts-elevenlabs.mjs"
+    "tts": "node tools/tts-elevenlabs.mjs",
+    "tts:local": "node tools/tts-local.mjs",
+    "render:audio8": "remotion render ControlTest out/lab01-remotion-audio8.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
