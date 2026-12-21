@@ -34,10 +34,26 @@ New terms:
 The model card's own benchmark shows **Indonesian is weaker than English** (CV3 word error rate 13.7% vs 2.9%;
 another test set gives 2.1%). So: judge by ear, and expect to regenerate some lines.
 
-## What we found so far (2026-12-19/20, RTX 3050 6 GB)
+## Verdict (2026-12-22): usable for Indonesian narration
+
+Cloned from Rucci's own Indonesian reference (`rucci-explainer`), the full id-01 in 7 blocks with de-breath
+sounds like Rucci speaking natural Indonesian (Rucci's judgement). The foreign accent only came from no
+reference or a foreign reference. Breaths after the default de-breath: fine on speakers, still faint on
+earphones, so the recipe uses the stronger earphone setting (Step 4b; confirm by ear). Production recipe:
+
+```powershell
+uv run audio8_tts.py <scene-blocks>.txt --ref ..\references\rucci-explainer.wav --merge --debreath 20 --debreath-below 8 --join 0.4
+```
+- One block per scene, ≤ ~15 s; blank line between blocks.
+- Pace: `explainer` gives 68.2 s of speech for the Lab 01 narration (target 60–65 s). Faster: `rucci-warm`,
+  shorter `--join`, or `ffmpeg -af atempo=1.05` (5% faster, same pitch).
+- Generating takes ~2.7–3.5× real time (~3–4 min per minute of narration).
+
+## What we found so far (2026-12-19/22, RTX 3050 6 GB)
 
 | Finding | Detail | What to do |
 |---|---|---|
+| **Own Indonesian reference works** | 5 references × 3 blocks, then the full id-01 with `explainer`: Rucci's voice, natural Indonesian, every block complete. | Use `rucci-explainer` (or `warm` for a faster pace). |
 | **Long Indonesian text stops early** | Given a whole script, it says 1–2 sentences, then ends by itself (end-of-speech, not a cut-off). Whole id-01: 9 s (no ref), 3.4–4.0 s (demo22 ref, 2 seeds). English is fine: whole en-01 = 47.8 s. | Indonesian: `--merge` with **short blocks** (≤ ~15 s, 1–4 short sentences). Step 2b. |
 | **Codec in bf16 sounds grainy/metallic** | The model's own `decode_audio()` always runs the codec in bf16 on GPU. Same tokens decoded in bf16 vs fp32 differ by noise only 39 dB below the voice. | The script decodes in fp32 (default). Older results are bf16: their `run.json` has no `codec_dtype`. |
 | **No reference = foreign accent, flat rhythm** | Without `--ref` it invents a random speaker, often not Indonesian. | Always clone a voice (Steps 3–4). |
@@ -170,17 +186,26 @@ roughly at each comma and period. Fewest with `explainer`/`warm`, most with `ene
    breathy tail) is turned down 15 dB, with 15 ms fades. Short dips between syllables are left alone;
 3. nothing is muted, so quiet word endings stay audible.
 
-Check on `ref-rucci-explainer-merged\part02.wav`: speech frames unchanged (0.0 dB), pauses -14.9 dB, same length
-and peak.
+Two strengths, measured on the full id-01 with `explainer` block 2 (change vs the raw take; S = speech level):
+
+| Setting | Speech (> S-6) | Breathy tails (S-25…S-12) | Pauses/breaths (< S-25) | Heard (Rucci, 2026-12-22) |
+|---|---|---|---|---|
+| default `--debreath` (15 dB, below 12) | 0.0 dB | **-1.1 dB** (barely touched) | -15.0 dB | fine on speakers, faint breaths on earphones |
+| earphone `--debreath 20 --debreath-below 8` | 0.0 dB | **-19.9 dB** | -19.8 dB | to compare |
+
+The default misses the breathy tails right after words; that's what earphones still reveal. The earphone setting
+catches them. Risk: word endings that sound cut off abruptly; if so, go back to the default.
 
 ```powershell
 # copies of existing results: <name>-debreath.wav next to each WAV, originals untouched
 uv run debreath.py "..\results\audio8\ref-rucci-*-merged"
-# stronger / also catch louder breathy tails (overwrites the -debreath copies)
-uv run debreath.py "..\results\audio8\ref-rucci-*-merged" --reduce 20 --below 8
-# new generations: apply before saving (recorded in run.json as debreath_db)
-uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-explainer.wav --merge --debreath --join 0.4
+# earphone strength (overwrites the -debreath copies)
+uv run debreath.py "..\results\audio8\ref-rucci-explainer-blocks" --reduce 20 --below 8
+# new generations: apply before saving (recorded in run.json as debreath_db / debreath_below_db)
+uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-explainer.wav --merge --debreath 20 --debreath-below 8 --join 0.4
 ```
+Results for comparison: `ref-rucci-explainer-blocks\` (raw `partNN.wav` / `all.wav` + earphone-strength
+`-debreath.wav` copies) and `ref-rucci-explainer-blocks-debreath\` (default strength). Same takes (same seed).
 Also helps: fewer commas in the script (each one is a breath point).
 
 ## Step 5: Experiments
@@ -238,7 +263,7 @@ Compare `all.wav` with Kokoro's English and, if you have it, the ElevenLabs vers
 | File | Purpose |
 |---|---|
 | `pyproject.toml`, `.python-version`, `uv.lock` | Environment (commit `uv.lock` after `uv sync`) |
-| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`, `--codec-dtype`, `--debreath`) |
+| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`, `--codec-dtype`, `--debreath`, `--debreath-below`) |
 | `debreath.py` | Turn breaths down in existing WAVs (writes `-debreath.wav` copies); also imported by `audio8_tts.py` |
 | `..\test-scripts\id-01.txt` | Lab 01 narration, split at each `(jeda)` |
 | `..\test-scripts\id-01-blocks.txt` | Same narration in 7 short blocks for `--merge` |

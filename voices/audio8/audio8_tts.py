@@ -100,6 +100,9 @@ def main() -> None:
                          "on GPU, which can sound metallic; fp32 costs ~0.7 GB more VRAM")
     ap.add_argument("--debreath", nargs="?", type=float, const=15.0, default=None, metavar="DB",
                     help="turn breaths/breathy tails down by DB (default 15) before saving; see debreath.py")
+    ap.add_argument("--debreath-below", type=float, default=12.0, metavar="DB",
+                    help="with --debreath: treat stretches this many dB under the speech level as breath "
+                         "(default 12; 8 also catches breathy word tails = earphone strength)")
     ap.add_argument("--join", nargs="?", type=float, const=0.6, default=None, metavar="PAUSE",
                     help="also write all.wav: every line of this run joined, PAUSE seconds apart (default 0.6)")
     args = ap.parse_args()
@@ -156,7 +159,7 @@ def main() -> None:
         dur = len(audio) / sr
         breath = ""
         if args.debreath is not None:
-            audio, count, secs = debreath(audio, sr, reduce_db=args.debreath)
+            audio, count, secs = debreath(audio, sr, reduce_db=args.debreath, below_db=args.debreath_below)
             breath = f" | debreath {count}x {secs:.1f}s"
 
         wav = out_dir / f"{prefix}{i:02d}.wav"
@@ -178,6 +181,7 @@ def main() -> None:
         "model": MODEL_ID, "revision": REVISION, "text_file": str(args.text_file), "ref": args.ref, "ref_text": ref_text,
         "seed": args.seed, "temperature": args.temperature, "top_p": args.top_p, "top_k": args.top_k,
         "max_new_tokens": args.max_new_tokens, "merge": args.merge, "only": args.only, "codec_dtype": args.codec_dtype, "debreath_db": args.debreath,
+        "debreath_below_db": args.debreath_below if args.debreath is not None else None,
         "device": args.device, "dtype": str(dtype),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 

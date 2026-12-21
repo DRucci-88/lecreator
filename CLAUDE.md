@@ -48,5 +48,5 @@ Visual style so far: flat motion graphics, cream `#F4EBDD`, sage `#4E7A5B`, terr
 ## Current status (Dec 2026)
 - Both books analyzed. No episode produced yet; first planned pillar episodes: Filosofi Teras Ep 1 "Dikotomi Kendali", Bicara Itu Ada Seninya Ep 1 "Kenalan 30 Detik".
 - Lab 01 "Tes Kendali" (60–65 s vertical quiz short): HyperFrames draft rendered (silent); Remotion version rendered on Windows (`remotion/out/lab01-remotion.mp4`, 65 s). Comparison table not filled yet; ElevenLabs narration not run yet.
-- **Local TTS** (`voices/`, see `voices/README.md`): Kokoro-82M works for English (GPU, word timings). Audio8-TTS-Realistic-Air tested for Indonesian (Dec 2026): needs a reference voice, Indonesian only in short blocks, codec decoded in fp32 — findings in `voices/audio8/GUIDE.md`. Clones of someone else's voice are named `ext-*` and stay out of git.
-- **Next:** Audio8 clone test with Rucci's own Indonesian voice (verdict), then finish the Lab 01 comparison.
+- **Local TTS** (`voices/`, see `voices/README.md`): Kokoro-82M works for English (GPU, word timings). Audio8-TTS-Realistic-Air **chosen for Indonesian** (verdict 2026-12-22): cloned from Rucci's own reference (`voices/references/rucci-explainer.wav`) it sounds like him in natural Indonesian. Needs short blocks per scene, fp32 codec, de-breath — recipe and findings in `voices/audio8/GUIDE.md`. Clones of someone else's voice are named `ext-*` and stay out of git.
+- **Next:** pick the de-breath strength by ear, then use the Audio8 narration in Lab 01 and finish the Lab 01 comparison.
