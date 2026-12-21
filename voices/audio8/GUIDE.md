@@ -42,6 +42,7 @@ another test set gives 2.1%). So: judge by ear, and expect to regenerate some li
 | **Codec in bf16 sounds grainy/metallic** | The model's own `decode_audio()` always runs the codec in bf16 on GPU. Same tokens decoded in bf16 vs fp32 differ by noise only 39 dB below the voice. | The script decodes in fp32 (default). Older results are bf16: their `run.json` has no `codec_dtype`. |
 | **No reference = foreign accent, flat rhythm** | Without `--ref` it invents a random speaker, often not Indonesian. | Always clone a voice (Steps 3–4). |
 | **Clone copies the style, not just the voice** | With the slow, dramatic demo22 reference, id-01 took 83.7 s vs ~60 s without a reference. | Record the reference in the exact tone and pace you want for narration. |
+| **Breath at almost every comma/period** | Comes from the model (every voice), not the reference. | `--debreath` / `debreath.py` (Step 4b). |
 | **Line by line sounds choppy** | Each line is a separate generation: pitch/energy reset, every line ends "final", gaps are digital silence. | `--merge` blocks (quiz Q&A lines together). |
 | **Slow** | RTF 2–3.4: a 60 s narration takes ~2–3.5 min. Kokoro is near-instant. | Fine for batch work; not for quick iterations. |
 | **VRAM** | 2.5–4.2 GB for short parts; a 48 s merged English part peaked at **7.7 GB** (over 6 GB: the driver spills into RAM). | Keep parts ≤ ~40 s. |
@@ -153,9 +154,34 @@ foreach ($r in "warm","explainer","everyday","calm","energic") {
 }
 uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-calm.wav --merge --join 0.4
 ```
-Output goes to `voices\results\audio8\ref-rucci-<tone>\`. If a clip isn't mono 44.1 kHz, the script stops and
+Output goes to `voices\results\audio8\ref-rucci-<tone>-merged\` (`--merge` adds `-merged`). If a clip isn't mono 44.1 kHz, the script stops and
 prints the FFmpeg command to fix it. Listen for: Indonesian accent (the main question), pace, and whether
 each block is complete.
+
+### Step 4b: Too many breaths? De-breath
+
+Tested 2026-12-21: the breaths come from the **model**, not from the reference (Rucci's clips have near-silent
+pauses at about -80 dB). Every voice, including demo22 and no reference, gets a breath-like sound every 1.5–2.5 s,
+roughly at each comma and period. Fewest with `explainer`/`warm`, most with `energic`.
+
+`debreath.py` turns them down after generation. It is a **downward expander**, the usual voice-over trick:
+1. measure loudness in 10 ms frames; speech level = median of the loud frames;
+2. any stretch that stays more than 12 dB under the speech level for at least 100 ms (a pause, a breath, a
+   breathy tail) is turned down 15 dB, with 15 ms fades. Short dips between syllables are left alone;
+3. nothing is muted, so quiet word endings stay audible.
+
+Check on `ref-rucci-explainer-merged\part02.wav`: speech frames unchanged (0.0 dB), pauses -14.9 dB, same length
+and peak.
+
+```powershell
+# copies of existing results: <name>-debreath.wav next to each WAV, originals untouched
+uv run debreath.py "..\results\audio8\ref-rucci-*-merged"
+# stronger / also catch louder breathy tails (overwrites the -debreath copies)
+uv run debreath.py "..\results\audio8\ref-rucci-*-merged" --reduce 20 --below 8
+# new generations: apply before saving (recorded in run.json as debreath_db)
+uv run audio8_tts.py ..\test-scripts\id-01-blocks.txt --ref ..\references\rucci-explainer.wav --merge --debreath --join 0.4
+```
+Also helps: fewer commas in the script (each one is a breath point).
 
 ## Step 5: Experiments
 
@@ -198,6 +224,7 @@ Compare `all.wav` with Kokoro's English and, if you have it, the ElevenLabs vers
 | Line ends early, repeats, or babbles | Sampling went wrong | `--only N --seed <other>`; lower `--temperature`; shorten the line |
 | Merged Indonesian part stops after 1–2 sentences (no warning) | Model limitation with long Indonesian text | Shorter blocks (Step 2b) |
 | Speech much slower than expected | The clone copies the reference's pace | Use a reference spoken at narration pace |
+| Breath at almost every comma/period | The model's "realistic" style, not the reference | `debreath.py` / `--debreath` (Step 4b); fewer commas |
 | Warning `no end-of-speech: probably cut off` | Line/part too long for `--max-new-tokens` or the 2048-token limit | Raise `--max-new-tokens`, or split with a blank line (`--merge`) |
 | Metallic / grainy sound | Codec decoded in bf16 (the model's `decode_audio()` default on GPU) | Script default `--codec-dtype fp32` (since 2026-12-19); older results were bf16 |
 | Foreign accent, flat rhythm (no `--ref`) | The model invents a random speaker, often not Indonesian | Clone an Indonesian voice (Steps 3–4) |
@@ -211,7 +238,8 @@ Compare `all.wav` with Kokoro's English and, if you have it, the ElevenLabs vers
 | File | Purpose |
 |---|---|
 | `pyproject.toml`, `.python-version`, `uv.lock` | Environment (commit `uv.lock` after `uv sync`) |
-| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`, `--codec-dtype`) |
+| `audio8_tts.py` | Test script (`--ref`, `--seed`, `--only`, `--join`, `--merge`, `--temperature`, `--codec-dtype`, `--debreath`) |
+| `debreath.py` | Turn breaths down in existing WAVs (writes `-debreath.wav` copies); also imported by `audio8_tts.py` |
 | `..\test-scripts\id-01.txt` | Lab 01 narration, split at each `(jeda)` |
 | `..\test-scripts\id-01-blocks.txt` | Same narration in 7 short blocks for `--merge` |
 | `..\test-scripts\id-02.txt` | Pronunciation traps (not written yet) |

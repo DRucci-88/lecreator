@@ -6,6 +6,7 @@ Usage (from voices/audio8):
     uv run audio8_tts.py ../test-scripts/id-01.txt --ref ../references/rucci-01.wav --join
     uv run audio8_tts.py ../test-scripts/id-01.txt --ref ../references/rucci-01.wav --only 3,5
     uv run audio8_tts.py ../test-scripts/id-01.txt --merge             # whole text in one go (smooth flow)
+    uv run audio8_tts.py ../test-scripts/id-01-blocks.txt --ref ../references/rucci-explainer.wav --merge --debreath
 
 --merge: consecutive lines become one text, generated in one go (partNN.wav). A blank line starts a
 new part. Limit: prompt + audio must fit in 2048 tokens (~95 s minus the prompt; a reference voice
@@ -24,6 +25,8 @@ import numpy as np  # noqa: E402
 import soundfile as sf  # noqa: E402
 import torch  # noqa: E402
 from transformers import AutoModel, AutoProcessor  # noqa: E402
+
+from debreath import debreath  # noqa: E402  (same folder)
 
 MODEL_ID = "Edge0/Audio8-TTS-Realistic-Air"
 # trust_remote_code runs Python files from the model repo. Pinning the commit means we always run the
@@ -95,6 +98,8 @@ def main() -> None:
     ap.add_argument("--codec-dtype", choices=["fp32", "bf16"], default="fp32",
                     help="precision of the codec (tokens -> waveform). The model's own decode_audio() uses bf16 "
                          "on GPU, which can sound metallic; fp32 costs ~0.7 GB more VRAM")
+    ap.add_argument("--debreath", nargs="?", type=float, const=15.0, default=None, metavar="DB",
+                    help="turn breaths/breathy tails down by DB (default 15) before saving; see debreath.py")
     ap.add_argument("--join", nargs="?", type=float, const=0.6, default=None, metavar="PAUSE",
                     help="also write all.wav: every line of this run joined, PAUSE seconds apart (default 0.6)")
     args = ap.parse_args()
@@ -149,6 +154,10 @@ def main() -> None:
             audio = decode(model, out.codes[0], args.device, codec_dtype)
         gen = time.perf_counter() - t
         dur = len(audio) / sr
+        breath = ""
+        if args.debreath is not None:
+            audio, count, secs = debreath(audio, sr, reduce_db=args.debreath)
+            breath = f" | debreath {count}x {secs:.1f}s"
 
         wav = out_dir / f"{prefix}{i:02d}.wav"
         sf.write(wav, audio, sr)
@@ -156,7 +165,7 @@ def main() -> None:
         # finished = the model emitted its end-of-speech token. If not, it ran out of tokens mid-sentence.
         warn = "" if bool(out.finished[0]) else \
             "  <- no end-of-speech: probably cut off (raise --max-new-tokens, or split the part with a blank line)"
-        print(f"[{i:02d}] {dur:5.1f}s audio in {gen:5.1f}s (RTF {gen / max(dur, 1e-6):.2f}){vram} -> {wav.name}{warn}")
+        print(f"[{i:02d}] {dur:5.1f}s audio in {gen:5.1f}s (RTF {gen / max(dur, 1e-6):.2f}){vram}{breath} -> {wav.name}{warn}")
         total_audio += dur
         total_gen += gen
         if args.join is not None:
@@ -168,7 +177,7 @@ def main() -> None:
     (out_dir / "run.json").write_text(json.dumps({
         "model": MODEL_ID, "revision": REVISION, "text_file": str(args.text_file), "ref": args.ref, "ref_text": ref_text,
         "seed": args.seed, "temperature": args.temperature, "top_p": args.top_p, "top_k": args.top_k,
-        "max_new_tokens": args.max_new_tokens, "merge": args.merge, "only": args.only, "codec_dtype": args.codec_dtype,
+        "max_new_tokens": args.max_new_tokens, "merge": args.merge, "only": args.only, "codec_dtype": args.codec_dtype, "debreath_db": args.debreath,
         "device": args.device, "dtype": str(dtype),
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 

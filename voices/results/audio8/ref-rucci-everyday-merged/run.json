@@ -1,0 +1,17 @@
+{
+ "model": "Edge0/Audio8-TTS-Realistic-Air",
+ "revision": "6bf7a980759d8022a66922ee975dab99229a2dd9",
+ "text_file": "../test-scripts/id-01-blocks.txt",
+ "ref": "../references/rucci-everyday.wav",
+ "ref_text": "Setiap pagi aku mulai dengan tiga hal sederhana: minum air putih, merapikan meja, lalu menulis satu prioritas hari ini. Kelihatannya sih sepele, tapi efeknya terasa banget.",
+ "seed": 42,
+ "temperature": 0.7,
+ "top_p": 0.9,
+ "top_k": 50,
+ "max_new_tokens": 2048,
+ "merge": true,
+ "only": "2,4,7",
+ "codec_dtype": "fp32",
+ "device": "cuda",
+ "dtype": "torch.bfloat16"
+}

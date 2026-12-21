@@ -1,0 +1,24 @@
+warm, intro
+Halo, aku Rucci. Di kanal ini, aku ngerangkum isi buku jadi video pendek yang gampang dipahami. Satu ide, satu video, dan semoga bisa langsung kamu pakai hari ini.
+
+explainer, with a question
+Pernah nggak, kamu kepikiran satu hal sampai susah tidur? Padahal kalau dipikir lagi, sebagian besar masalah itu sebenarnya di luar kendali kita. Nah, di situ kuncinya.
+
+everyday, a list
+Setiap pagi aku mulai dengan tiga hal sederhana: minum air putih, merapikan meja, lalu menulis satu prioritas hari ini. Kelihatannya sih sepele, tapi efeknya terasa banget.
+
+calm, slower
+Coba tarik napas sebentar. Nggak semua hal harus selesai hari ini. Kerjakan yang bisa kamu kerjakan, lepaskan sisanya, dan kasih dirimu sedikit ruang untuk istirahat.
+
+Energetic hook
+Tunggu dulu, jangan di-skip! Ada satu kebiasaan kecil yang bisa bikin kamu jauh lebih tenang saat menghadapi orang lain. Penasaran? Kita bahas sampai habis, ya.
+
+ffmpeg -i explainer.wav -af volumedetect -f null -
+ffmpeg -i explainer.wav -af silencedetect=noise=-40dB:d=0.3 -f null -
+ffmpeg -i explainer.wav -ac 1 -ar 44100 -ss 0.7 -to 14.2 -af volume=10dB rucci-explainer.wav
+
+
+keep about [0.2–0.3] s of quiet before the first word.
+Keep about [0.2–0.5] s of quiet after the last word. 
+max_volume [-6 to -1] dB Loud enough, with no distortion
+mean_volume [-25 to -18] dB, Normal speaking level
