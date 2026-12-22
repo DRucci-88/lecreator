@@ -1,0 +1,155 @@
+{
+  "total": 78.72,
+  "pause": 1,
+  "narration": true,
+  "scenes": [
+    {
+      "scene": "s01",
+      "start": 0,
+      "duration": 6.852,
+      "audio": "assets/audio/scenes/s01.wav",
+      "parts": [
+        {
+          "text": "Tes sepuluh detik. Ini dalam kendalimu… atau bukan?",
+          "start": 0,
+          "duration": 6.502
+        }
+      ]
+    },
+    {
+      "scene": "s02",
+      "start": 6.852,
+      "duration": 14.746,
+      "audio": "assets/audio/scenes/s02.wav",
+      "parts": [
+        {
+          "text": "Hampir dua ribu tahun lalu, Epictetus, filsuf yang pernah jadi budak, membagi hidup ke dalam dua kotak. Kiri: yang tergantung pada kita. Kanan: yang bukan.",
+          "start": 0,
+          "duration": 14.396
+        }
+      ]
+    },
+    {
+      "scene": "s03",
+      "start": 21.598,
+      "duration": 9.709,
+      "audio": "assets/audio/scenes/s03.wav",
+      "parts": [
+        {
+          "text": "Chat kamu dibaca, tapi nggak dibalas.",
+          "start": 0,
+          "duration": 3.947
+        },
+        {
+          "text": "Kanan. Balasan dia, urusan dia.",
+          "start": 4.947,
+          "duration": 4.412
+        }
+      ]
+    },
+    {
+      "scene": "s04",
+      "start": 31.307,
+      "duration": 4.461,
+      "audio": "assets/audio/scenes/s04.wav",
+      "parts": [
+        {
+          "text": "Jam berapa kamu berangkat.",
+          "start": 0,
+          "duration": 2.415
+        },
+        {
+          "text": "Kiri.",
+          "start": 3.415,
+          "duration": 0.697
+        }
+      ]
+    },
+    {
+      "scene": "s05",
+      "start": 35.769,
+      "duration": 4.136,
+      "audio": "assets/audio/scenes/s05.wav",
+      "parts": [
+        {
+          "text": "Macet di jalan.",
+          "start": 0,
+          "duration": 2.09
+        },
+        {
+          "text": "Kanan.",
+          "start": 3.09,
+          "duration": 0.697
+        }
+      ]
+    },
+    {
+      "scene": "s06",
+      "start": 39.905,
+      "duration": 5.205,
+      "audio": "assets/audio/scenes/s06.wav",
+      "parts": [
+        {
+          "text": "Seberapa siap kamu sebelum presentasi.",
+          "start": 0,
+          "duration": 3.158
+        },
+        {
+          "text": "Kiri.",
+          "start": 4.158,
+          "duration": 0.697
+        }
+      ]
+    },
+    {
+      "scene": "s07",
+      "start": 45.11,
+      "duration": 6.737,
+      "audio": "assets/audio/scenes/s07.wav",
+      "parts": [
+        {
+          "text": "Pendapat orang tentang kamu.",
+          "start": 0,
+          "duration": 1.858
+        },
+        {
+          "text": "Kanan. Dan yang ini paling sering bikin capek.",
+          "start": 2.858,
+          "duration": 3.529
+        }
+      ]
+    },
+    {
+      "scene": "s08",
+      "start": 51.847,
+      "duration": 10.753,
+      "audio": "assets/audio/scenes/s08.wav",
+      "parts": [
+        {
+          "text": "Coba lihat. Yang bikin kita overthinking hampir semuanya numpuk di kotak kanan. Padahal tenaga kita cuma benar-benar kepakai di kotak kiri.",
+          "start": 0,
+          "duration": 10.403
+        }
+      ]
+    },
+    {
+      "scene": "s09",
+      "start": 62.599,
+      "duration": 13.121,
+      "audio": "assets/audio/scenes/s09.wav",
+      "parts": [
+        {
+          "text": "Jadi, tiap kali cemas, tanya satu hal: ini di tanganku, atau bukan? Kalau bukan, lepaskan hasilnya. Kalau iya, kerjakan sebaik mungkin.",
+          "start": 0,
+          "duration": 12.771
+        }
+      ]
+    },
+    {
+      "scene": "s10",
+      "start": 75.72,
+      "duration": 3,
+      "audio": null
+    }
+  ]
+}

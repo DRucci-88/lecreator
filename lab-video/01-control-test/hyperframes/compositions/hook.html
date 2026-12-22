@@ -104,7 +104,7 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     // Waktu lokal (diatur ulang oleh tools/apply-timing.mjs)
-    const T = { q0: 1.6, gap: 0.38, out: 3.75 };
+    const T = { q0: 2.39, gap: 0.38, out: 6.6 };
     // Frame 0 sudah menampilkan "10 DETIK" (thumbnail + hook)
     tl.fromTo("#hook-prog", { strokeDashoffset: 1068 }, { strokeDashoffset: 0, duration: T.out - 0.15, ease: "none" }, 0);
     tl.fromTo("#hook-ten", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
